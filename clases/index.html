@@ -4,32 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Academia Bíblica - Iglesia Vida Cristiana</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=3.0.0">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0a0a0f">
+    <meta name="theme-color" content="#0d1d31">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="icon" type="image/png" href="logos/logo vc.png">
-    <link rel="apple-touch-icon" href="logos/logo vc.png">
+    <link rel="icon" type="image/png" href="logos/icono.png">
+    <link rel="apple-touch-icon" href="logos/icono-movil.png">
     <script src="supabase-client.min.js"></script>
 </head>
 <body>
+    <div class="barra">
+        <div class="barra-c">
+            <span>Iglesia Vida Cristiana · Benimaclet, Valencia</span>
+            <div><a href="https://www.youtube.com/channel/UCRpj-vU_Nu6UaxJJvGI7jAA" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/iglesiavidacristianabenimaclet/" target="_blank" rel="noopener">Instagram</a></div>
+        </div>
+    </div>
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="index.html" class="nav-logo">
-                <img src="logos/logo vc.png" alt="Vida Cristiana" class="nav-logo-img">
+                <img src="logos/sello-azul.svg" alt="" class="nav-logo-img" width="94" height="94">
+                <span>Academia Bíblica<small>Iglesia Vida Cristiana</small></span>
             </a>
-            <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
-                <span></span><span></span><span></span>
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+                Menú
             </button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html" class="nav-link active">Inicio</a></li>
                 <li><a href="predicaciones.html" class="nav-link">Predicaciones</a></li>
                 <li><a href="tests.html" class="nav-link">Tests</a></li>
                 <li><a href="notas.html" class="nav-link">Mis Apuntes</a></li>
-                <li id="authNavItem"><a href="#" class="nav-link" id="authBtn" style="color:var(--gold); font-weight:600;">Login</a></li>
+                <li id="authNavItem"><a href="#" class="nav-link" id="authBtn">Login</a></li>
             </ul>
         </div>
     </nav>
@@ -63,19 +68,20 @@
 
     <section class="hero">
         <div class="hero-content">
-            <img src="logos/logo vc.png" alt="Academia Biblica" class="hero-logo">
-            <p class="hero-subtitle">Bienvenidos a</p>
-            <h1 class="hero-title">Academia Biblica</h1>
-            <p style="font-family:'Caveat','Dancing Script','Segoe Script',cursive; font-size:1.3rem; color:var(--gold); margin-top:-8px; margin-bottom:12px;">Iglesia Vida Cristiana</p>
-            <p class="hero-desc">Estudia la Palabra de Dios a traves de las predicaciones. Estudios bíblicos, tests y apuntes personales.</p>
+            <div>
+            <p class="hero-mano">A tu ritmo</p>
+            <h1 class="hero-title">Academia Bíblica</h1>
+            <p class="hero-desc">Estudia la Palabra de Dios a través de las predicaciones. Estudios bíblicos, tests y apuntes personales.</p>
             <div class="hero-buttons">
                 <a href="predicaciones.html" class="btn btn-primary">Empezar a estudiar</a>
                 <a href="tests.html" class="btn btn-outline">Hacer un test</a>
             </div>
-            <div id="liveBadge" style="display:none; margin-top:16px;">
-                <a href="predicaciones.html#directo" class="btn btn-primary" style="background:#c1121f; border-color:#c1121f;"><span class="live-dot"></span> EN DIRECTO: <span id="liveBadgeTitle">Ver ahora</span></a>
+            <div id="liveBadge" style="display:none;">
+                <a href="predicaciones.html#directo" class="btn btn-primary btn-directo"><span class="live-dot"></span> EN DIRECTO: <span id="liveBadgeTitle">Ver ahora</span></a>
             </div>
-            <p style="font-size:0.85rem; color:var(--text-muted); margin-top:20px; max-width:480px; line-height:1.5;">Si quieres guardar tus progresos de manera permanente y en cualquier dispositivo, crea una cuenta o inicia sesion haciendo click en <strong style="color:var(--gold);">Login</strong></p>
+            <p class="hero-nota">Si quieres guardar tus progresos de manera permanente y en cualquier dispositivo, crea una cuenta o inicia sesión haciendo clic en <strong>Login</strong></p>
+            </div>
+            <img src="logos/sello-blanco.svg" alt="" class="hero-logo" width="340" height="340">
         </div>
     </section>
 
@@ -84,7 +90,6 @@
             <div class="section-header">
                 <span class="section-tag">Tu Progreso</span>
                 <h2 class="section-title">Panel de Aprendizaje</h2>
-                <div class="section-line"></div>
             </div>
             <div id="progressDashboardContainer">
                 <div class="loading"><div class="loading-spinner"></div><p>Cargando tu progreso...</p></div>
@@ -97,50 +102,37 @@
             <div class="section-header">
                 <span class="section-tag">Como funciona</span>
                 <h2 class="section-title">Tu estudio personal</h2>
-                <div class="section-line"></div>
             </div>
-            <div class="sermons-grid" id="features">
-                <div class="sermon-card" style="cursor:default;">
-                    <div class="sermon-info" style="padding:32px 24px; text-align:center;">
-                        <div class="feature-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M10 8l6 4-6 4z"/></svg></div>
-                        <h3>Visualiza</h3>
-                        <p style="margin-top:8px;">Mira las ultimas predicaciones del canal de YouTube de Vida Cristiana directamente en la plataforma.</p>
-                    </div>
+            <div class="funciones" id="features">
+                <div class="funcion">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M10 8l6 4-6 4z"/></svg>
+                    <h3>Visualiza</h3>
+                    <p>Mira las ultimas predicaciones del canal de YouTube de Vida Cristiana directamente en la plataforma.</p>
                 </div>
-                <div class="sermon-card" style="cursor:default;">
-                    <div class="sermon-info" style="padding:32px 24px; text-align:center;">
-                        <div class="feature-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                        <h3>Estudia</h3>
-                        <p style="margin-top:8px;">Accede al estudio biblico completo de cada predicacion con versiculos, contexto y temas para reflexionar.</p>
-                    </div>
+                <div class="funcion">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    <h3>Estudia</h3>
+                    <p>Accede al estudio biblico completo de cada predicacion con versiculos, contexto y temas para reflexionar.</p>
                 </div>
-                <div class="sermon-card" style="cursor:default;">
-                    <div class="sermon-info" style="padding:32px 24px; text-align:center;">
-                        <div class="feature-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14h6"/><path d="M9 18h6"/></svg></div>
-                        <h3>Tests y examenes</h3>
-                        <p style="margin-top:8px;">Pon a prueba tu conocimiento con preguntas de opcion multiple basadas en cada predicacion.</p>
-                    </div>
+                <div class="funcion">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14h6"/><path d="M9 18h6"/></svg>
+                    <h3>Tests y examenes</h3>
+                    <p>Pon a prueba tu conocimiento con preguntas de opcion multiple basadas en cada predicacion.</p>
                 </div>
-                <div class="sermon-card" style="cursor:default;">
-                    <div class="sermon-info" style="padding:32px 24px; text-align:center;">
-                        <div class="feature-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></div>
-                        <h3>Toma apuntes</h3>
-                        <p style="margin-top:8px;">Guarda tus notas personales por cada predicacion. Todo se queda en tu navegador.</p>
-                    </div>
+                <div class="funcion">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+                    <h3>Toma apuntes</h3>
+                    <p>Guarda tus notas personales por cada predicacion. Todo se queda en tu navegador.</p>
                 </div>
-                <div class="sermon-card" style="cursor:default;">
-                    <div class="sermon-info" style="padding:32px 24px; text-align:center;">
-                        <div class="feature-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></div>
-                        <h3>Todo guardado</h3>
-                        <p style="margin-top:8px;">Crea una cuenta para guardar tus estudios, notas y progreso de manera permanente y sincronizada.</p>
-                    </div>
+                <div class="funcion">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                    <h3>Todo guardado</h3>
+                    <p>Crea una cuenta para guardar tus estudios, notas y progreso de manera permanente y sincronizada.</p>
                 </div>
-                <div class="sermon-card" style="cursor:default;">
-                    <div class="sermon-info" style="padding:32px 24px; text-align:center;">
-                        <div class="feature-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-                        <h3>Personaliza</h3>
-                        <p style="margin-top:8px;">Exporta estudios en PDF, busca por temas y adapta cada predicacion a tu ritmo de estudio.</p>
-                    </div>
+                <div class="funcion">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <h3>Personaliza</h3>
+                    <p>Exporta estudios en PDF, busca por temas y adapta cada predicacion a tu ritmo de estudio.</p>
                 </div>
             </div>
         </div>
@@ -151,12 +143,11 @@
             <div class="section-header">
                 <span class="section-tag">Ultimas</span>
                 <h2 class="section-title">Predicaciones recientes</h2>
-                <div class="section-line"></div>
             </div>
             <div class="sermons-grid" id="homeSermons">
                 <div class="loading"><div class="loading-spinner"></div><p>Cargando predicaciones...</p></div>
             </div>
-            <div style="text-align:center; margin-top:32px;">
+            <div class="section-mas">
                 <a href="predicaciones.html" class="btn btn-outline">Ver todas las predicaciones</a>
             </div>
         </div>
@@ -164,13 +155,15 @@
 
     <footer class="footer">
         <div class="container">
-            <p>Academia Biblica - Iglesia Vida Cristiana 2026</p>
+            <div class="footer-marca"><img src="logos/sello-blanco.svg" alt="" width="132" height="132"><div><span class="footer-mano">Donde cada vida cuenta</span><br>Iglesia Vida Cristiana · Benimaclet, Valencia</div></div>
+            <div class="footer-enlaces"><a href="predicaciones.html">Predicaciones</a><a href="tests.html">Tests</a><a href="notas.html">Mis Apuntes</a></div>
+            <div class="footer-legal">© 2026 Academia Bíblica · Iglesia Vida Cristiana</div>
         </div>
     </footer>
 
     <script src="supabase.js"></script>
-    <script src="auth.js"></script>
-    <script src="script.js?v=2.10.0"></script>
+    <script src="auth.js?v=3.0.0"></script>
+    <script src="script.js?v=3.0.0"></script>
     <script>
         if (typeof fetchLiveStatus === 'function') {
             fetchLiveStatus().then(s => {
@@ -180,10 +173,6 @@
                 }
             }).catch(() => {});
         }
-        window.addEventListener('scroll', () => {
-            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
-        });
-
         fetchYouTubeVideos(50).then(({ items: videos }) => {
             // Renderizar Dashboard de Progreso
             renderProgressDashboard('progressDashboardContainer', videos);

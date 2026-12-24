@@ -4,43 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Predicaciones - Academia Biblica</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=3.0.0">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0a0a0f">
+    <meta name="theme-color" content="#0d1d31">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="icon" type="image/png" href="logos/logo vc.png">
-    <link rel="apple-touch-icon" href="logos/logo vc.png">
+    <link rel="icon" type="image/png" href="logos/icono.png">
+    <link rel="apple-touch-icon" href="logos/icono-movil.png">
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
     <script src="supabase-client.min.js"></script>
-    <style>
-            .sermon-badge.watched {
-                background-color: var(--gold);
-                color: var(--dark);
-                font-size: 0.75rem;
-                padding: 2px 6px;
-                border-radius: 3px;
-                margin-left: 6px;
-            }
-        </style>
 </head>
 <body>
+    <div class="barra">
+        <div class="barra-c">
+            <span>Iglesia Vida Cristiana · Benimaclet, Valencia</span>
+            <div><a href="https://www.youtube.com/channel/UCRpj-vU_Nu6UaxJJvGI7jAA" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/iglesiavidacristianabenimaclet/" target="_blank" rel="noopener">Instagram</a></div>
+        </div>
+    </div>
     <nav class="navbar scrolled" id="navbar">
         <div class="nav-container">
             <a href="index.html" class="nav-logo">
-                <img src="logos/logo vc.png" alt="Vida Cristiana" class="nav-logo-img">
+                <img src="logos/sello-azul.svg" alt="" class="nav-logo-img" width="94" height="94">
+                <span>Academia Bíblica<small>Iglesia Vida Cristiana</small></span>
             </a>
-            <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
-                <span></span><span></span><span></span>
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+                Menú
             </button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html" class="nav-link">Inicio</a></li>
                 <li><a href="predicaciones.html" class="nav-link active">Predicaciones</a></li>
                 <li><a href="tests.html" class="nav-link">Tests</a></li>
                 <li><a href="notas.html" class="nav-link">Mis Apuntes</a></li>
-                <li id="authNavItem"><a href="#" class="nav-link" id="authBtn" style="color:var(--gold); font-weight:600;">Login</a></li>
+                <li id="authNavItem"><a href="#" class="nav-link" id="authBtn">Login</a></li>
             </ul>
         </div>
     </nav>
@@ -74,23 +69,22 @@
 
     <div class="studio-layout">
         <div class="container">
-            <div class="section-header" style="padding-top:24px;">
+            <div class="section-header cabecera">
                 <h2 class="section-title">Todas las Predicaciones</h2>
-                <div class="section-line"></div>
                 <p class="section-desc">Selecciona una predicacion para estudiarla, ver la transcripcion o hacer un test.</p>
             </div>
 
             <div id="directo"></div>
-            <div id="liveBanner" style="display:none; margin-bottom:24px; border:1px solid #c1121f; border-radius:12px; overflow:hidden; background:rgba(193,18,31,0.06);">
+            <div id="liveBanner" style="display:none; margin-bottom:24px; border:1px solid #c1121f; border-radius:4px; overflow:hidden; background:rgba(193,18,31,0.06);">
                 <div style="display:flex; align-items:center; gap:10px; padding:12px 16px;">
                     <span class="live-dot"></span>
-                    <strong style="color:#e5383b;">EN DIRECTO AHORA</strong>
+                    <strong style="color:#b3121d;">EN DIRECTO AHORA</strong>
                     <span id="liveBannerTitle" style="color:var(--text); opacity:0.9;"></span>
                 </div>
                 <div id="liveBannerPlayer" style="aspect-ratio:16/9; background:#000;"></div>
             </div>
-            <div id="upcomingBox" style="display:none; margin-bottom:24px; border:1px solid var(--gold); border-radius:12px; padding:12px 16px; background:rgba(212,175,55,0.06);">
-                🗓️ <strong>Próximo culto en directo:</strong> <span id="upcomingTitle"></span> <span id="upcomingDate" style="opacity:0.8;"></span>
+            <div id="upcomingBox" style="display:none; margin-bottom:24px; border:1px solid var(--azul-osc); border-radius:4px; padding:12px 16px; background:rgba(47,111,174,0.06);">
+                <strong>Próximo culto en directo:</strong> <span id="upcomingTitle"></span> <span id="upcomingDate" style="opacity:0.8;"></span>
             </div>
 
             <div class="sermons-filter-panel">
@@ -166,13 +160,15 @@
 
     <footer class="footer">
         <div class="container">
-            <p>Academia Biblica - Iglesia Vida Cristiana 2026</p>
+            <div class="footer-marca"><img src="logos/sello-blanco.svg" alt="" width="132" height="132"><div><span class="footer-mano">Donde cada vida cuenta</span><br>Iglesia Vida Cristiana · Benimaclet, Valencia</div></div>
+            <div class="footer-enlaces"><a href="predicaciones.html">Predicaciones</a><a href="tests.html">Tests</a><a href="notas.html">Mis Apuntes</a></div>
+            <div class="footer-legal">© 2026 Academia Bíblica · Iglesia Vida Cristiana</div>
         </div>
     </footer>
 
     <script src="supabase.js"></script>
-    <script src="auth.js"></script>
-    <script src="script.js?v=2.10.0"></script>
+    <script src="auth.js?v=3.0.0"></script>
+    <script src="script.js?v=3.0.0"></script>
     <script>
             const STORAGE_KEY = 'academia_sermons_filters';
 
@@ -318,17 +314,17 @@
                 if (chipsContainer) {
                     const chips = [];
                     if (filterState.search) {
-                        chips.push(`<span class="filter-chip" onclick="removeFilter('search')">🔍 "${escapeHtml(filterState.search)}" <span class="chip-close">&times;</span></span>`);
+                        chips.push(`<span class="filter-chip" onclick="removeFilter('search')">"${escapeHtml(filterState.search)}" <span class="chip-close">&times;</span></span>`);
                     }
                     if (filterState.year) {
-                        chips.push(`<span class="filter-chip" onclick="removeFilter('year')">📅 Año: ${filterState.year} <span class="chip-close">&times;</span></span>`);
+                        chips.push(`<span class="filter-chip" onclick="removeFilter('year')">Año: ${filterState.year} <span class="chip-close">&times;</span></span>`);
                     }
                     if (filterState.month) {
                         const monthNames = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-                        chips.push(`<span class="filter-chip" onclick="removeFilter('month')">🗓️ ${monthNames[parseInt(filterState.month, 10)] || filterState.month} <span class="chip-close">&times;</span></span>`);
+                        chips.push(`<span class="filter-chip" onclick="removeFilter('month')">${monthNames[parseInt(filterState.month, 10)] || filterState.month} <span class="chip-close">&times;</span></span>`);
                     }
                     if (filterState.preacher) {
-                        chips.push(`<span class="filter-chip" onclick="removeFilter('preacher')">👤 ${escapeHtml(filterState.preacher)} <span class="chip-close">&times;</span></span>`);
+                        chips.push(`<span class="filter-chip" onclick="removeFilter('preacher')">${escapeHtml(filterState.preacher)} <span class="chip-close">&times;</span></span>`);
                     }
                     chipsContainer.innerHTML = chips.join('');
                 }
@@ -354,7 +350,7 @@
                     sermonsGrid.innerHTML = filtered.map((v, i) => {
                         let snippetHTML = '';
                         if (filterState.search && v.matchSnippet && v.matchType && v.matchType !== 'title') {
-                            const badgeLabel = v.matchType === 'note' ? '📝 Apunte' : v.matchType === 'transcript' ? '🎙️ Transcripción' : '✨ Estudio IA';
+                            const badgeLabel = v.matchType === 'note' ? 'Apunte' : v.matchType === 'transcript' ? 'Transcripción' : 'Estudio IA';
                             snippetHTML = `
                                 <div class="search-snippet-match">
                                     <span class="match-badge match-${v.matchType}">${badgeLabel}</span>

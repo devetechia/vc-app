@@ -722,7 +722,7 @@ function ensureJsPDF() {
 function _pdfHeader(doc, title) {
     const margin = 20;
     // Top bar
-    doc.setFillColor(139, 92, 246);
+    doc.setFillColor(47, 111, 174);
     doc.rect(0, 0, 210, 12, 'F');
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
@@ -739,7 +739,7 @@ function _pdfHeader(doc, title) {
     const dateStr = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
     doc.text(dateStr, margin, 28 + (titleLines.length - 1) * 6);
     // Divider
-    doc.setDrawColor(200, 180, 255);
+    doc.setDrawColor(200, 216, 232);
     doc.setLineWidth(0.4);
     const yLine = 30 + (titleLines.length - 1) * 6;
     doc.line(margin, yLine, 190, yLine);
@@ -792,7 +792,7 @@ async function exportStudyPDF(title, studyMarkdown) {
         if (line.trim().startsWith('#')) {
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(11);
-            doc.setTextColor(124, 58, 237);
+            doc.setTextColor(36, 90, 144);
         } else {
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(10);

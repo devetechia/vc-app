@@ -4,32 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mis Apuntes - Academia Biblica</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=3.0.0">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0a0a0f">
+    <meta name="theme-color" content="#0d1d31">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="icon" type="image/png" href="logos/logo vc.png">
-    <link rel="apple-touch-icon" href="logos/logo vc.png">
+    <link rel="icon" type="image/png" href="logos/icono.png">
+    <link rel="apple-touch-icon" href="logos/icono-movil.png">
     <script src="supabase-client.min.js"></script>
 </head>
 <body>
+    <div class="barra">
+        <div class="barra-c">
+            <span>Iglesia Vida Cristiana · Benimaclet, Valencia</span>
+            <div><a href="https://www.youtube.com/channel/UCRpj-vU_Nu6UaxJJvGI7jAA" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/iglesiavidacristianabenimaclet/" target="_blank" rel="noopener">Instagram</a></div>
+        </div>
+    </div>
     <nav class="navbar scrolled" id="navbar">
         <div class="nav-container">
             <a href="index.html" class="nav-logo">
-                <img src="logos/logo vc.png" alt="Vida Cristiana" class="nav-logo-img">
+                <img src="logos/sello-azul.svg" alt="" class="nav-logo-img" width="94" height="94">
+                <span>Academia Bíblica<small>Iglesia Vida Cristiana</small></span>
             </a>
-            <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
-                <span></span><span></span><span></span>
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+                Menú
             </button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html" class="nav-link">Inicio</a></li>
                 <li><a href="predicaciones.html" class="nav-link">Predicaciones</a></li>
                 <li><a href="tests.html" class="nav-link">Tests</a></li>
                 <li><a href="notas.html" class="nav-link active">Mis Apuntes</a></li>
-                <li id="authNavItem"><a href="#" class="nav-link" id="authBtn" style="color:var(--gold); font-weight:600;">Login</a></li>
+                <li id="authNavItem"><a href="#" class="nav-link" id="authBtn">Login</a></li>
             </ul>
         </div>
     </nav>
@@ -63,10 +68,9 @@
 
     <div class="studio-layout">
         <div class="container">
-            <div class="section-header" style="padding-top:24px;">
+            <div class="section-header cabecera">
                 <span class="section-tag">Personal</span>
                 <h2 class="section-title">Mis Apuntes</h2>
-                <div class="section-line"></div>
                 <p class="section-desc">Todos tus apuntes personales organizados por predicacion.</p>
             </div>
 
@@ -76,7 +80,7 @@
                     <input type="text" id="noteSearch" placeholder="Buscar apunte..." aria-label="Buscar apunte" style="width:100%;">
                     <button id="noteSearchClear" aria-label="Limpiar busqueda" style="display:none; position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:18px;">×</button>
                 </div>
-                <label for="noteSort" style="font-size:0.85rem; color:var(--text-muted); white-space:nowrap;">Orden:</label>
+                <label for="noteSort" style="font-size:1rem; color:var(--text-muted); white-space:nowrap;">Orden:</label>
                 <select id="noteSort" class="btn btn-outline btn-sm" style="padding:6px 12px; min-width:140px;" aria-label="Orden de apuntes">
                     <option value="date-desc">Mas recientes</option>
                     <option value="date-asc">Mas antiguos</option>
@@ -113,13 +117,15 @@
 
     <footer class="footer">
         <div class="container">
-            <p>Academia Biblica - Iglesia Vida Cristiana 2026</p>
+            <div class="footer-marca"><img src="logos/sello-blanco.svg" alt="" width="132" height="132"><div><span class="footer-mano">Donde cada vida cuenta</span><br>Iglesia Vida Cristiana · Benimaclet, Valencia</div></div>
+            <div class="footer-enlaces"><a href="predicaciones.html">Predicaciones</a><a href="tests.html">Tests</a><a href="notas.html">Mis Apuntes</a></div>
+            <div class="footer-legal">© 2026 Academia Bíblica · Iglesia Vida Cristiana</div>
         </div>
     </footer>
 
     <script src="supabase.js"></script>
-    <script src="auth.js"></script>
-    <script src="script.js?v=2.10.0"></script>
+    <script src="auth.js?v=3.0.0"></script>
+    <script src="script.js?v=3.0.0"></script>
     <script>
         function renderNotes() {
             const notes = getNotes();
@@ -174,7 +180,7 @@
                     <div class="note-item">
                         <div class="note-info" style="flex:1; cursor:pointer;" onclick="window.location.href='estudio.html?id=${n.videoId}'" role="button" tabindex="0" aria-label="Abrir estudio">
                             <h4>${renderedTitle}</h4>
-                            ${n.title?.trim() ? `<p style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:4px;">${renderedPreview}</p>` : ''}
+                            ${n.title?.trim() ? `<p style="color:var(--text-secondary); font-size:1rem; margin-bottom:4px;">${renderedPreview}</p>` : ''}
                             <p>${escapeHtml(date)}</p>
                         </div>
                         <div class="note-actions">

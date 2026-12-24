@@ -4,33 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estudio - Academia Biblica</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" type="image/png" href="logos/logo vc.png">
+    <link rel="stylesheet" href="styles.css?v=3.0.0">
+    <link rel="icon" type="image/png" href="logos/icono.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0a0a0f">
+    <meta name="theme-color" content="#0d1d31">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="apple-touch-icon" href="logos/logo vc.png">
+    <link rel="apple-touch-icon" href="logos/icono-movil.png">
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
     <script src="supabase-client.min.js"></script>
 </head>
 <body>
+    <div class="barra">
+        <div class="barra-c">
+            <span>Iglesia Vida Cristiana · Benimaclet, Valencia</span>
+            <div><a href="https://www.youtube.com/channel/UCRpj-vU_Nu6UaxJJvGI7jAA" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/iglesiavidacristianabenimaclet/" target="_blank" rel="noopener">Instagram</a></div>
+        </div>
+    </div>
     <nav class="navbar scrolled" id="navbar">
         <div class="nav-container">
             <a href="index.html" class="nav-logo">
-                <img src="logos/logo vc.png" alt="Vida Cristiana" class="nav-logo-img">
+                <img src="logos/sello-azul.svg" alt="" class="nav-logo-img" width="94" height="94">
+                <span>Academia Bíblica<small>Iglesia Vida Cristiana</small></span>
             </a>
-            <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
-                <span></span><span></span><span></span>
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+                Menú
             </button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html" class="nav-link">Inicio</a></li>
                 <li><a href="predicaciones.html" class="nav-link active">Predicaciones</a></li>
                 <li><a href="tests.html" class="nav-link">Tests</a></li>
                 <li><a href="notas.html" class="nav-link">Mis Apuntes</a></li>
-                <li id="authNavItem"><a href="#" class="nav-link" id="authBtn" style="color:var(--gold); font-weight:600;">Login</a></li>
+                <li id="authNavItem"><a href="#" class="nav-link" id="authBtn">Login</a></li>
             </ul>
         </div>
     </nav>
@@ -65,8 +70,8 @@
     <div class="studio-layout">
         <div class="studio-video" id="videoContainer"></div>
         <div class="video-helper-bar" style="max-width:900px; margin:8px auto 0; padding:0 12px; display:flex; justify-content:flex-end; align-items:center;">
-            <a id="btnOpenYouTubeExternal" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="font-size:11px; padding:4px 10px; color:var(--text-muted);" title="Abrir en YouTube oficial">
-                ↗ Ver en YouTube.com
+            <a id="btnOpenYouTubeExternal" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="font-size:.92rem; padding:4px 10px; color:var(--text-muted);" title="Abrir en YouTube oficial">
+                Ver en YouTube.com
             </a>
         </div>
 
@@ -75,30 +80,18 @@
             <p id="videoDate"></p>
         </div>
 
-        <div style="padding:0 24px; margin-bottom:32px;">
+        <div>
             <div class="action-cards-grid">
-                <button class="action-card" id="btnGoStudy" style="background:rgba(139,92,246,0.1); border:1px solid rgba(139,92,246,0.3); border-radius:12px; padding:24px 16px; cursor:pointer; text-align:center; transition:all 0.3s;">
-                    <div style="font-size:28px; margin-bottom:8px;">📖</div>
-                    <div style="color:var(--purple-light); font-weight:700; font-size:15px; margin-bottom:6px;">Estudio biblico</div>
-                    <div style="color:var(--text-muted); font-size:12px; line-height:1.4;">Analisis profundo con versiculos, contexto y aplicacion practica</div>
-                </button>
-                <a href="tests.html" id="btnGoTest" style="background:rgba(255,215,0,0.08); border:1px solid rgba(255,215,0,0.25); border-radius:12px; padding:24px 16px; cursor:pointer; text-align:center; text-decoration:none; transition:all 0.3s; display:block;">
-                    <div style="font-size:28px; margin-bottom:8px;">📝</div>
-                    <div style="color:var(--gold); font-weight:700; font-size:15px; margin-bottom:6px;">Test</div>
-                    <div style="color:var(--text-muted); font-size:12px; line-height:1.4;">Pon a prueba lo que aprendiste con preguntas de opcion multiple</div>
-                </a>
-                <button class="action-card" id="btnGoNotes" style="background:rgba(34,197,94,0.08); border:1px solid rgba(34,197,94,0.25); border-radius:12px; padding:24px 16px; cursor:pointer; text-align:center; transition:all 0.3s;">
-                    <div style="font-size:28px; margin-bottom:8px;">✍️</div>
-                    <div style="color:#22c55e; font-weight:700; font-size:15px; margin-bottom:6px;">Apuntes</div>
-                    <div style="color:var(--text-muted); font-size:12px; line-height:1.4;">Guarda tus reflexiones personales sobre esta predicacion</div>
-                </button>
+                <button class="action-card" id="btnGoStudy"><b>Estudio bíblico</b>Analisis profundo con versiculos, contexto y aplicacion practica</button>
+                <a class="action-card" id="btnGoTest" href="tests.html"><b>Test</b>Pon a prueba lo que aprendiste con preguntas de opcion multiple</a>
+                <button class="action-card" id="btnGoNotes"><b>Apuntes</b>Guarda tus reflexiones personales sobre esta predicacion</button>
             </div>
         </div>
 
         <div id="noTranscriptNotice" style="display:none; padding:0 24px; margin-bottom:24px;">
-            <div style="background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.2); border-radius:12px; padding:16px 20px; max-width:600px; margin:0 auto; text-align:center;">
-                <p style="color:#f87171; font-size:0.9rem; font-weight:600; margin-bottom:4px;">Este video no tiene transcripcion disponible</p>
-                <p style="color:var(--text-muted); font-size:0.8rem;">La transcripcion de este video no esta disponible en las fuentes consultadas. Puedes ver el video en YouTube directamente.</p>
+            <div class="aviso-caja mal" style="max-width:700px; margin:0 auto;">
+                <p style="color:var(--error); font-size:1rem; font-weight:600; margin-bottom:4px;">Este video no tiene transcripcion disponible</p>
+                <p style="color:var(--text-muted); font-size:1rem;">La transcripcion de este video no esta disponible en las fuentes consultadas. Puedes ver el video en YouTube directamente.</p>
             </div>
         </div>
 
@@ -113,31 +106,31 @@
             </div>
             <div class="transcript-content" id="transcriptContent">
                 <p style="color:var(--text-muted); text-align:center; padding:40px 0;">Ajusta los minutos de salto y haz click en "Cargar transcripcion".</p>
-                <div style="background:rgba(255,215,0,0.06); border:1px solid rgba(255,215,0,0.15); border-radius:8px; padding:12px; margin-top:12px; text-align:center;">
-                    <p style="color:var(--gold); font-size:0.85rem; margin:0 0 6px;">¿No carga automáticamente? Usa el bookmarklet</p>
-                    <a href="transcript-extractor.html" target="_blank" style="color:var(--purple-light); font-size:0.82rem; text-decoration:underline;">Instala el Extractor de Transcripciones</a>
-                    <span style="color:var(--text-muted); font-size:0.78rem;"> — Ve a YouTube → haz clic en el bookmarklet → pega aquí</span>
+                <div class="aviso-caja" style="margin:12px auto;">
+                    <p style="color:var(--azul-osc); font-size:1rem; margin:0 0 6px;">¿No carga automáticamente? Usa el bookmarklet</p>
+                    <a href="transcript-extractor.html" target="_blank" style="color:var(--azul-osc); font-size:1rem; text-decoration:underline;">Instala el Extractor de Transcripciones</a>
+                    <span style="color:var(--text-muted); font-size:1rem;"> — Ve a YouTube → haz clic en el bookmarklet → pega aquí</span>
                 </div>
             </div>
             <div class="transcript-manual" id="transcriptManual" style="display:none; margin-top:16px;">
-                <div style="background:rgba(255,215,0,0.08); border:1px solid rgba(255,215,0,0.2); border-radius:8px; padding:16px; margin-bottom:12px;">
-                    <p style="color:var(--gold); font-weight:600; margin-bottom:8px;">Transcripcion no disponible automaticamente</p>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0 0 8px;">YouTube requiere autenticación para acceder a las transcripciones desde servidores.</p>
+                <div class="aviso-caja" style="margin:12px auto;">
+                    <p style="color:var(--azul-osc); font-weight:600; margin-bottom:8px;">Transcripcion no disponible automaticamente</p>
+                    <p style="color:var(--text-muted); font-size:1rem; margin:0 0 8px;">YouTube requiere autenticación para acceder a las transcripciones desde servidores.</p>
                     <details style="margin-top:8px;">
-                        <summary style="color:var(--purple-light); cursor:pointer; font-size:0.85rem;">📦 Método recomendado: Bookmarklet (1 clic)</summary>
+                        <summary style="color:var(--azul-osc); cursor:pointer; font-size:1rem;">Método recomendado: Bookmarklet (1 clic)</summary>
                         <div style="margin:8px 0 0 0;">
-                            <p style="color:var(--text-muted); font-size:0.83rem; line-height:1.6;">
-                                1. <a href="transcript-extractor.html" target="_blank" style="color:var(--gold);">Instala el Extractor de Transcripciones</a><br>
+                            <p style="color:var(--text-muted); font-size:1rem; line-height:1.6;">
+                                1. <a href="transcript-extractor.html" target="_blank" style="color:var(--azul-osc);">Instala el Extractor de Transcripciones</a><br>
                                 2. Ve al video en YouTube<br>
                                 3. Haz clic en "Extraer Transcripción" en tu barra de marcadores<br>
-                                4. Vuelve aquí y pega con <code style="background:#1f2937; padding:1px 4px; border-radius:3px; color:#ffd700;">Ctrl+V</code>
+                                4. Vuelve aquí y pega con <code style="background:var(--arena); padding:1px 4px; border-radius:3px; color:var(--text);">Ctrl+V</code>
                             </p>
                         </div>
                     </details>
                     <details style="margin-top:8px;">
-                        <summary style="color:var(--purple-light); cursor:pointer; font-size:0.85rem;">📋 Método manual: Copiar de YouTube</summary>
-                        <ol style="color:var(--text-muted); font-size:0.83rem; margin:8px 0 0 16px; line-height:1.6;">
-                            <li>Abre el video en <a href="#" id="linkOpenYT" target="_blank" style="color:var(--purple-light);">YouTube</a></li>
+                        <summary style="color:var(--azul-osc); cursor:pointer; font-size:1rem;">Método manual: Copiar de YouTube</summary>
+                        <ol style="color:var(--text-muted); font-size:1rem; margin:8px 0 0 16px; line-height:1.6;">
+                            <li>Abre el video en <a href="#" id="linkOpenYT" target="_blank" style="color:var(--azul-osc);">YouTube</a></li>
                             <li>Click en <b>... (Mas)</b> debajo del video</li>
                             <li>Click en <b>Mostrar transcripcion</b></li>
                             <li>Selecciona todo el texto (Ctrl+A) y copialo (Ctrl+C)</li>
@@ -145,13 +138,13 @@
                         </ol>
                     </details>
                     <div style="margin-top:12px;">
-                        <div style="background:rgba(139,92,246,0.06); border:1px solid var(--border); border-radius:8px; padding:16px; margin-bottom:12px;">
-                            <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:8px;">Pega la transcripcion copiada de YouTube aqui:</p>
+                        <div class="aviso-caja" style="margin:12px auto;">
+                            <p style="color:var(--text-muted); font-size:1rem; margin-bottom:8px;">Pega la transcripcion copiada de YouTube aqui:</p>
                             <div id="dropZone" class="drop-zone">
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                                 <span>Arrastra .txt/.srt/.vtt aqui o <label for="transcriptFile" class="drop-zone-link">elige archivo</label></span>
                                 <input type="file" id="transcriptFile" accept=".txt,.srt,.vtt" hidden>
-                                <span id="fileName" style="font-size:12px; color:var(--gold); margin-top:4px; display:none;"></span>
+                                <span id="fileName" style="font-size:.92rem; color:var(--azul-osc); margin-top:4px; display:none;"></span>
                             </div>
                         </div>
                         <textarea class="note-editor" id="manualTranscript" placeholder="Pega la transcripcion aqui..." style="min-height:150px;" aria-label="Transcripcion manual"></textarea>
@@ -170,18 +163,18 @@
                 <div class="loading"><div class="loading-spinner"></div><p>Analizando con IA...</p><p class="loading-sub">Esto puede tardar 30-60 segundos</p></div>
             </div>
             <div id="studyNoTranscript" style="display:none; text-align:center; padding:32px 16px;">
-                <div style="background:rgba(255,215,0,0.08); border:1px solid rgba(255,215,0,0.2); border-radius:12px; padding:24px; max-width:400px; margin:0 auto;">
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" style="margin-bottom:12px;"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
-                    <h3 style="color:var(--gold); margin-bottom:8px; font-size:1.1rem;">Necesitas la transcripcion</h3>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:16px;">Para generar un estudio biblico real con versiculos y contexto, primero necesitamos la transcripcion del video.</p>
+                <div class="aviso-caja" style="margin:12px auto;max-width:400px; margin:0 auto;">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--azul-osc)" stroke-width="2" style="margin-bottom:12px;"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+                    <h3 style="color:var(--azul-osc); margin-bottom:8px; font-size:1.1rem;">Necesitas la transcripcion</h3>
+                    <p style="color:var(--text-muted); font-size:1rem; margin-bottom:16px;">Para generar un estudio biblico real con versiculos y contexto, primero necesitamos la transcripcion del video.</p>
                     <button class="btn btn-gold" id="btnLoadTranscriptForStudy">Cargar transcripcion ahora</button>
-                    <p style="color:var(--text-muted); font-size:0.75rem; margin-top:12px;">Esto activara la pestaña Transcripcion y cargara los subtitulos automaticamente.</p>
+                    <p style="color:var(--text-muted); font-size:1rem; margin-top:12px;">Esto activara la pestaña Transcripcion y cargara los subtitulos automaticamente.</p>
                 </div>
             </div>
             <div id="studyResults" style="display:none;">
                 <div style="display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; align-items:center;">
                     <button class="btn-copy-study" id="btnCopyStudy">Copiar todo</button>
-                    <button class="btn btn-gold" id="btnStudyPdf" style="font-size:14px; font-weight:600;">Descargar PDF</button>
+                    <button class="btn btn-gold" id="btnStudyPdf">Descargar PDF</button>
                 </div>
                 <div class="bible-section" id="bibleSummary"><h3>Resumen</h3><div class="bible-section-content"></div></div>
                 <div class="bible-section" id="bibleMessage"><h3>Mensaje Principal</h3><div class="bible-section-content"></div></div>
@@ -191,8 +184,8 @@
             </div>
             <div id="publishedStudy" style="display:none;">
                 <div style="display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; align-items:center;">
-                    <span style="color:var(--gold); font-weight:700; font-size:13px;">📖 Estudio biblico preparado por la iglesia</span>
-                    <button class="btn btn-gold" id="btnStudyPdfPublished" style="font-size:14px; font-weight:600;">Descargar PDF</button>
+                    <span style="color:var(--azul-osc); font-weight:700; font-size:.92rem;">Estudio biblico preparado por la iglesia</span>
+                    <button class="btn btn-gold" id="btnStudyPdfPublished">Descargar PDF</button>
                 </div>
                 <div class="bible-section"><div class="published-study-content"></div></div>
             </div>
@@ -213,13 +206,15 @@
 
     <footer class="footer">
         <div class="container">
-            <p>Academia Biblica - Iglesia Vida Cristiana 2026</p>
+            <div class="footer-marca"><img src="logos/sello-blanco.svg" alt="" width="132" height="132"><div><span class="footer-mano">Donde cada vida cuenta</span><br>Iglesia Vida Cristiana · Benimaclet, Valencia</div></div>
+            <div class="footer-enlaces"><a href="predicaciones.html">Predicaciones</a><a href="tests.html">Tests</a><a href="notas.html">Mis Apuntes</a></div>
+            <div class="footer-legal">© 2026 Academia Bíblica · Iglesia Vida Cristiana</div>
         </div>
     </footer>
 
     <script src="supabase.js"></script>
-    <script src="auth.js"></script>
-    <script src="script.js?v=2.10.0"></script>
+    <script src="auth.js?v=3.0.0"></script>
+    <script src="script.js?v=3.0.0"></script>
     <script>
         const videoId = getUrlParam('id');
         if (!videoId) { window.location.href = 'predicaciones.html'; }
@@ -300,7 +295,7 @@
                 rawEntries = await getYouTubeTranscript(videoId);
                 clearTimeout(whisperTimer);
                 if (!rawEntries || rawEntries.length === 0) {
-                    content.innerHTML = '<p style="color:var(--text-muted); text-align:center;">Transcripcion aun no disponible.</p><p style="color:var(--text-muted); font-size:13px; text-align:center; margin-top:8px;">YouTube la genera en 2-6h. Puedes generar el estudio desde el titulo o volver mas tarde.</p>';
+                    content.innerHTML = '<p style="color:var(--text-muted); text-align:center;">Transcripcion aun no disponible.</p><p style="color:var(--text-muted); font-size:.92rem; text-align:center; margin-top:8px;">YouTube la genera en 2-6h. Puedes generar el estudio desde el titulo o volver mas tarde.</p>';
                     manualDiv.style.display = 'block';
                 } else {
                     isManualTranscript = false;

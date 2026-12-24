@@ -4,20 +4,20 @@
     if (!document.getElementById('authModal')) {
         const modal = document.createElement('div');
         modal.id = 'authModal';
-        modal.style.cssText = 'display:none; position:fixed; inset:0; z-index:10000; background:rgba(0,0,0,0.7); backdrop-filter:blur(4px); align-items:center; justify-content:center;';
+        modal.className = 'acceso-fondo';
         modal.innerHTML = `
-            <div style="background:#161b22; border:1px solid #30363d; border-radius:16px; padding:32px; width:90%; max-width:400px; position:relative;">
-                <button onclick="closeAuthModal()" style="position:absolute; top:12px; right:16px; background:none; border:none; color:#8b949e; font-size:20px; cursor:pointer;">&times;</button>
-                <h2 id="authTitle" style="color:#ffd700; margin-bottom:16px; text-align:center;">Iniciar sesion</h2>
+            <div class="acceso" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+                <button type="button" class="acceso-cerrar" aria-label="Cerrar" onclick="closeAuthModal()">&times;</button>
+                <h2 id="authTitle">Iniciar sesion</h2>
                 <div>
-                    <input type="email" id="authEmail" placeholder="Email" style="width:100%; padding:12px; margin-bottom:12px; background:#0d1117; border:1px solid #30363d; border-radius:8px; color:#c9d1d9; font-size:14px; box-sizing:border-box;">
-                    <input type="password" id="authPassword" placeholder="Contrasena" style="width:100%; padding:12px; margin-bottom:12px; background:#0d1117; border:1px solid #30363d; border-radius:8px; color:#c9d1d9; font-size:14px; box-sizing:border-box;">
-                    <input type="text" id="authName" placeholder="Nombre (solo registro)" style="width:100%; padding:12px; margin-bottom:12px; background:#0d1117; border:1px solid #30363d; border-radius:8px; color:#c9d1d9; font-size:14px; box-sizing:border-box; display:none;">
-                    <div id="authError" style="color:#f85149; font-size:13px; margin-bottom:8px; display:none;"></div>
-                    <button id="authSubmit" class="btn btn-gold" style="width:100%; margin-bottom:12px;">Iniciar sesion</button>
-                    <p style="text-align:center; color:#8b949e; font-size:13px;">
+                    <input type="email" id="authEmail" placeholder="Email">
+                    <input type="password" id="authPassword" placeholder="Contrasena">
+                    <input type="text" id="authName" placeholder="Nombre (solo registro)" style="display:none;">
+                    <div id="authError" class="acceso-error" style="display:none;"></div>
+                    <button id="authSubmit" class="btn btn-primary">Iniciar sesion</button>
+                    <p>
                         <span id="authToggleText">No tienes cuenta?</span>
-                        <a href="#" id="authToggleLink" style="color:#ffd700;">Registrate</a>
+                        <a href="#" id="authToggleLink">Registrate</a>
                     </p>
                 </div>
             </div>`;
@@ -28,13 +28,13 @@
     if (!document.getElementById('userDropdown')) {
         const dropdown = document.createElement('div');
         dropdown.id = 'userDropdown';
-        dropdown.style.cssText = 'display:none; position:fixed; top:60px; right:20px; z-index:9999; background:#161b22; border:1px solid #30363d; border-radius:12px; padding:8px 0; min-width:200px; box-shadow:0 8px 32px rgba(0,0,0,0.5);';
+        dropdown.className = 'menu-usuario';
         dropdown.innerHTML = `
-            <div id="dropdownUserInfo" style="padding:12px 16px; border-bottom:1px solid #30363d; color:#c9d1d9; font-size:13px;">
-                <div style="font-weight:600; color:#ffd700;" id="dropdownUserName"></div>
-                <div style="color:#8b949e; font-size:12px; margin-top:2px;" id="dropdownUserEmail"></div>
+            <div id="dropdownUserInfo">
+                <b id="dropdownUserName"></b>
+                <small id="dropdownUserEmail"></small>
             </div>
-            <button id="dropdownLogout" style="width:100%; padding:10px 16px; background:none; border:none; color:#f85149; font-size:14px; cursor:pointer; text-align:left; display:flex; align-items:center; gap:8px;">
+            <button id="dropdownLogout">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                 Cerrar sesion
             </button>`;
@@ -85,11 +85,11 @@
             if (_isSignUp) {
                 await signUp(email, pass, name);
                 closeAuthModal();
-                showAuthToast('Cuenta creada. Revisa tu email para confirmar tu cuenta.', '#238636');
+                showAuthToast('Cuenta creada. Revisa tu email para confirmar tu cuenta.', '#1c6b3f');
             } else {
                 await signIn(email, pass);
                 closeAuthModal();
-                showAuthToast('Sesion iniciada correctamente!', '#238636');
+                showAuthToast('Sesion iniciada correctamente!', '#1c6b3f');
             }
         } catch (e) {
             errEl.textContent = e.message;
@@ -102,7 +102,7 @@
 
     function showAuthToast(msg, color) {
         const toast = document.createElement('div');
-        toast.style.cssText = 'position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:99999; background:' + (color || '#161b22') + '; color:white; padding:14px 24px; border-radius:12px; font-size:14px; font-weight:500; box-shadow:0 4px 20px rgba(0,0,0,0.5); animation:fadeInUp 0.3s ease; max-width:90%; text-align:center;';
+        toast.style.cssText = 'position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:99999; background:' + (color || '#142a45') + '; color:white; padding:14px 24px; border-radius:4px; font-size:16px; font-weight:600; box-shadow:0 4px 20px rgba(0,0,0,0.5); animation:fadeInUp 0.3s ease; max-width:90%; text-align:center;';
         toast.textContent = msg;
         document.body.appendChild(toast);
         setTimeout(() => { toast.style.opacity = '0'; toast.style.transition = 'opacity 0.3s'; }, 3000);
@@ -121,7 +121,6 @@
         if (user) {
             const displayName = user.user_metadata?.full_name?.split(' ')[0] || user.email?.split('@')[0] || 'Mi cuenta';
             btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:4px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + displayName;
-            btn.style.color = '#ffd700';
             btn.onclick = (e) => {
                 e.stopPropagation();
                 const isVisible = dropdown.style.display === 'block';
@@ -131,7 +130,6 @@
             };
         } else {
             btn.innerHTML = 'Login';
-            btn.style.color = '#ffd700';
             btn.onclick = openAuthModal;
             if (dropdown) dropdown.style.display = 'none';
         }

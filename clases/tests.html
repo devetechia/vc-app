@@ -4,33 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tests - Academia Biblica</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=3.0.0">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0a0a0f">
+    <meta name="theme-color" content="#0d1d31">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="icon" type="image/png" href="logos/logo vc.png">
-    <link rel="apple-touch-icon" href="logos/logo vc.png">
+    <link rel="icon" type="image/png" href="logos/icono.png">
+    <link rel="apple-touch-icon" href="logos/icono-movil.png">
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
     <script src="supabase-client.min.js"></script>
 </head>
 <body>
+    <div class="barra">
+        <div class="barra-c">
+            <span>Iglesia Vida Cristiana · Benimaclet, Valencia</span>
+            <div><a href="https://www.youtube.com/channel/UCRpj-vU_Nu6UaxJJvGI7jAA" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/iglesiavidacristianabenimaclet/" target="_blank" rel="noopener">Instagram</a></div>
+        </div>
+    </div>
     <nav class="navbar scrolled" id="navbar">
         <div class="nav-container">
             <a href="index.html" class="nav-logo">
-                <img src="logos/logo vc.png" alt="Vida Cristiana" class="nav-logo-img">
+                <img src="logos/sello-azul.svg" alt="" class="nav-logo-img" width="94" height="94">
+                <span>Academia Bíblica<small>Iglesia Vida Cristiana</small></span>
             </a>
-            <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
-                <span></span><span></span><span></span>
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+                Menú
             </button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html" class="nav-link">Inicio</a></li>
                 <li><a href="predicaciones.html" class="nav-link">Predicaciones</a></li>
                 <li><a href="tests.html" class="nav-link active">Tests</a></li>
                 <li><a href="notas.html" class="nav-link">Mis Apuntes</a></li>
-                <li id="authNavItem"><a href="#" class="nav-link" id="authBtn" style="color:var(--gold); font-weight:600;">Login</a></li>
+                <li id="authNavItem"><a href="#" class="nav-link" id="authBtn">Login</a></li>
             </ul>
         </div>
     </nav>
@@ -66,10 +71,9 @@
         <div class="container">
             <!-- SELECT VIDEO -->
             <div id="quizSelect">
-                <div class="section-header" style="padding-top:24px;">
+                <div class="section-header cabecera">
                     <span class="section-tag">Tests</span>
                     <h2 class="section-title">Pon a prueba tu conocimiento</h2>
-                    <div class="section-line"></div>
                     <p class="section-desc">Selecciona una predicacion y la IA generara 10 preguntas de opcion multiple.</p>
                 </div>
                 <div class="sermons-grid" id="quizSermons">
@@ -80,16 +84,15 @@
                     <div class="section-header">
                         <span class="section-tag">Historial</span>
                         <h2 class="section-title">Tests anteriores</h2>
-                        <div class="section-line"></div>
                     </div>
                     <div class="notes-list" id="quizHistory"></div>
                 </div>
             </div>
 
             <!-- MANUAL TRANSCRIPT FOR QUIZ (fallback) -->
-            <div id="quizManual" style="display:none; max-width:700px; margin:0 auto 24px;">
-                <div style="background:rgba(255,215,0,0.08); border:1px solid rgba(255,215,0,0.2); border-radius:12px; padding:20px; margin-bottom:16px;">
-                    <p style="color:var(--gold); font-weight:600; margin-bottom:8px;">No se pudo cargar la transcripcion automaticamente</p>
+            <div id="quizManual" class="quiz-zona" style="display:none; max-width:700px; margin:0 auto 24px;">
+                <div class="aviso-caja" style="margin-bottom:16px;">
+                    <p style="color:var(--azul-osc); font-weight:600; margin-bottom:8px;">No se pudo cargar la transcripcion automaticamente</p>
                     <p style="color:var(--text-muted); font-size:13px; margin-bottom:12px;">Pega la transcripcion para generar el test. O sube un .txt:</p>
                     <input type="file" id="quizTranscriptFile" accept=".txt,.srt,.vtt" style="color:var(--text-muted); font-size:13px; margin-bottom:12px;">
                     <textarea id="quizManualTranscript" class="note-editor" placeholder="Pega la transcripcion aqui..." style="min-height:120px;"></textarea>
@@ -101,9 +104,9 @@
             </div>
 
             <!-- QUIZ IN PROGRESS -->
-            <div id="quizPlay" style="display:none;">
+            <div id="quizPlay" class="quiz-zona" style="display:none;">
                 <div style="text-align:center; margin-bottom:24px;">
-                    <h2 id="quizPlayTitle" style="font-family:'Playfair Display',serif; font-size:20px; margin-bottom:8px;"></h2>
+                    <h2 id="quizPlayTitle" style="font-family:var(--titulos); font-size:clamp(1.5rem,3vw,2.2rem); margin-bottom:8px;"></h2>
                     <div class="quiz-progress" id="quizProgress"></div>
                 </div>
                 <div class="quiz-container" id="quizContainer"></div>
@@ -113,7 +116,7 @@
             </div>
 
             <!-- QUIZ RESULT -->
-            <div id="quizResult" style="display:none;">
+            <div id="quizResult" class="quiz-zona" style="display:none;">
                 <div class="quiz-result" id="quizResultContent"></div>
                 <div style="text-align:center; margin-top:24px; display:flex; gap:12px; justify-content:center;">
                     <button class="btn btn-outline" id="btnBackToList">Volver a la lista</button>
@@ -125,13 +128,15 @@
 
     <footer class="footer">
         <div class="container">
-            <p>Academia Biblica - Iglesia Vida Cristiana 2026</p>
+            <div class="footer-marca"><img src="logos/sello-blanco.svg" alt="" width="132" height="132"><div><span class="footer-mano">Donde cada vida cuenta</span><br>Iglesia Vida Cristiana · Benimaclet, Valencia</div></div>
+            <div class="footer-enlaces"><a href="predicaciones.html">Predicaciones</a><a href="tests.html">Tests</a><a href="notas.html">Mis Apuntes</a></div>
+            <div class="footer-legal">© 2026 Academia Bíblica · Iglesia Vida Cristiana</div>
         </div>
     </footer>
 
     <script src="supabase.js"></script>
-    <script src="auth.js"></script>
-    <script src="script.js?v=2.10.0"></script>
+    <script src="auth.js?v=3.0.0"></script>
+    <script src="script.js?v=3.0.0"></script>
     <script>
         const preselectedId = getUrlParam('id');
         let currentQuiz = [];
@@ -249,8 +254,8 @@
                 // Si se genero sin transcripcion, avisar que puede mejorarse con manual
                 if (!transcript) {
                     const banner = document.createElement('div');
-                    banner.style.cssText = 'background:rgba(255,215,0,0.08); border:1px solid rgba(255,215,0,0.2); border-radius:8px; padding:12px; margin-bottom:16px; text-align:center; font-size:13px; color:var(--text-muted);';
-                    banner.innerHTML = 'Test generado solo con el titulo (sin transcripcion). <a href="#" id="linkManualQuiz" style="color:var(--gold); text-decoration:underline;">Mejorar con transcripcion manual</a>';
+                    banner.style.cssText = 'background:rgba(47,111,174,0.08); border:1px solid rgba(47,111,174,0.2); border-radius:8px; padding:12px; margin-bottom:16px; text-align:center; font-size:13px; color:var(--text-muted);';
+                    banner.innerHTML = 'Test generado solo con el titulo (sin transcripcion). <a href="#" id="linkManualQuiz" style="color:var(--azul-osc); text-decoration:underline;">Mejorar con transcripcion manual</a>';
                     document.getElementById('quizContainer').prepend(banner);
                     document.getElementById('linkManualQuiz').addEventListener('click', (e) => {
                         e.preventDefault();
@@ -380,7 +385,7 @@
             document.getElementById('quizPlay').style.display = 'none';
             document.getElementById('quizResult').style.display = 'block';
             document.getElementById('quizResultContent').innerHTML = `
-                <h2 style="font-family:'Playfair Display',serif; font-size:22px; margin-bottom:16px;">${escapeHtml(currentVideoTitle)}</h2>
+                <h2 style="font-family:var(--titulos); font-size:clamp(1.5rem,3vw,2.2rem); margin-bottom:16px;">${escapeHtml(currentVideoTitle)}</h2>
                 <div class="quiz-score">${correct}/${currentQuiz.length}</div>
                 <p class="quiz-score-label">${correct === currentQuiz.length ? 'Excelente! Perfecto!' : correct >= currentQuiz.length * 0.7 ? 'Muy bien!' : 'Sigue estudiando!'}</p>
                 <p style="color:var(--text-muted); margin-top:16px;">${Math.round(correct / currentQuiz.length * 100)}% de aciertos</p>
