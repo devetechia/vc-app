@@ -34,7 +34,6 @@
                 <li><a href="predicaciones.html" class="nav-link">Predicaciones</a></li>
                 <li><a href="tests.html" class="nav-link">Tests</a></li>
                 <li><a href="notas.html" class="nav-link">Mis Apuntes</a></li>
-                <li id="authNavItem"><a href="#" class="nav-link" id="authBtn">Login</a></li>
             </ul>
         </div>
     </nav>
@@ -79,7 +78,7 @@
             <div id="liveBadge" style="display:none;">
                 <a href="predicaciones.html#directo" class="btn btn-primary btn-directo"><span class="live-dot"></span> EN DIRECTO: <span id="liveBadgeTitle">Ver ahora</span></a>
             </div>
-            <p class="hero-nota">Si quieres guardar tus progresos de manera permanente y en cualquier dispositivo, crea una cuenta o inicia sesión haciendo clic en <strong>Login</strong></p>
+            <p class="hero-nota">Acceso libre y sin registro. Tus apuntes y tu progreso se guardan en este dispositivo.</p>
             </div>
             <img src="logos/sello-blanco.svg" alt="" class="hero-logo" width="340" height="340">
         </div>
@@ -127,7 +126,7 @@
                 <div class="funcion">
                     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
                     <h3>Todo guardado</h3>
-                    <p>Crea una cuenta para guardar tus estudios, notas y progreso de manera permanente y sincronizada.</p>
+                    <p>Tus estudios, notas y progreso se quedan en este navegador. Puedes descargar una copia desde Mis Apuntes.</p>
                 </div>
                 <div class="funcion">
                     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -162,7 +161,6 @@
     </footer>
 
     <script src="supabase.js"></script>
-    <script src="auth.js?v=3.0.0"></script>
     <script src="script.js?v=3.0.0"></script>
     <script>
         if (typeof fetchLiveStatus === 'function') {
