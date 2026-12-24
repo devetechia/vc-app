@@ -10,3 +10,7 @@ Dockerfile
 .dockerignore
 test-auth.mjs
 iniciar.bat
+*.py
+requirements.txt
+tests/
+docs/

@@ -22,7 +22,8 @@ if os.getenv("COOKIES_TXT"):
     except Exception as e:
         print(f"No se pudo crear cookies.txt desde env: {e}")
 
-app = Flask(__name__, static_folder=".", static_url_path="")
+# Sin carpeta estatica: Flask entregaria todo el proyecto (cookies.txt, server.py...)
+app = Flask(__name__, static_folder=None)
 CORS(app, origins=[
     "http://localhost:5000",
     "http://127.0.0.1:5000",
@@ -61,7 +62,21 @@ def _validate_ai_request(data):
     return None
 
 # Servir archivos estáticos (HTML, CSS, JS) desde el directorio del proyecto
-from flask import send_from_directory
+from flask import send_from_directory, abort
+
+# Solo sale a internet lo que la web necesita; todo lo demas da 404
+EXT_PUBLICAS = {".html", ".css", ".js", ".png", ".svg", ".ico", ".woff2"}
+
+def es_publico(filename):
+    partes = filename.replace("\\", "/").split("/")
+    if any(p.startswith(".") or not p for p in partes):
+        return False
+    if filename == "manifest.json":
+        return True
+    ext = Path(filename).suffix.lower()
+    if ext == ".md":
+        return len(partes) == 2 and partes[0] == "estudios"
+    return ext in EXT_PUBLICAS
 
 @app.route('/')
 def index():
@@ -73,6 +88,8 @@ def favicon():
 
 @app.route('/<path:filename>')
 def serve_static(filename):
+    if not es_publico(filename):
+        abort(404)
     return send_from_directory(str(Path(__file__).parent), filename)
 
 
