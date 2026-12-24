@@ -76,6 +76,8 @@ def es_publico(filename):
     ext = Path(filename).suffix.lower()
     if ext == ".md":
         return len(partes) == 2 and partes[0] == "estudios"
+    if ext == ".json":
+        return len(partes) == 2 and partes[0] == "cuestionarios"
     return ext in EXT_PUBLICAS
 
 @app.route('/')

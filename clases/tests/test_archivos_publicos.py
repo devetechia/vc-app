@@ -13,7 +13,7 @@ cliente = server.app.test_client()
 PUBLICOS = (
     ["", "favicon.ico", "manifest.json", "logos/logo vc.png"]
     + [p.name for ext in ("html", "css", "js") for p in BASE.glob(f"*.{ext}")]
-    + [p.relative_to(BASE).as_posix() for c in ("fuentes", "logos", "estudios") for p in (BASE / c).iterdir()]
+    + [p.relative_to(BASE).as_posix() for c in ("fuentes", "logos", "estudios", "cuestionarios") for p in (BASE / c).iterdir()]
 )
 INTERNOS = [
     "cookies.txt", "./cookies.txt", "//cookies.txt", "logos/../cookies.txt", "logos/%2e%2e/cookies.txt",

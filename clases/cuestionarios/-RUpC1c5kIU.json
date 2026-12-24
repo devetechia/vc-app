@@ -1,0 +1,553 @@
+{
+ "videoId": "-RUpC1c5kIU",
+ "title": "El Dios vulnerable",
+ "preacher": "Ana Domínguez",
+ "levels": {
+  "basico": [
+   {
+    "question": "¿De qué partió esta predicación?",
+    "options": [
+     "De un sueño que tuvo la predicadora",
+     "De una conversación en un viaje en tren",
+     "De una noticia que leyó en el periódico",
+     "De una carta que recibió la iglesia"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ana contó que no suele soñar, pero este sueño no se le olvidaba y entendió que Dios le hablaba a través de él.",
+    "minute": 45
+   },
+   {
+    "question": "En el sueño, ¿qué llevaba el niño en las manos cuando lo empujaron?",
+    "options": [
+     "Una lámpara",
+     "Una Biblia",
+     "Un vaso de agua",
+     "Un regalo de Navidad"
+    ],
+    "correctIndex": 0,
+    "explanation": "La lámpara cayó al suelo y se rompió. Es la imagen que recorre toda la predicación.",
+    "minute": 46
+   },
+   {
+    "question": "¿Qué gritaba el niño después de que se rompiera la lámpara?",
+    "options": [
+     "«Ayuda, ayuda»",
+     "«Perdón, perdón»",
+     "«Triste, triste»",
+     "«Mamá, mamá»"
+    ],
+    "correctIndex": 2,
+    "explanation": "El niño no necesitaba un reproche, sino que alguien se acercara y lo tomara de la mano.",
+    "minute": 47
+   },
+   {
+    "question": "Según 1 Corintios 12:22, ¿cómo son los miembros del cuerpo que parecen más débiles?",
+    "options": [
+     "Los más humildes",
+     "Los más necesarios",
+     "Los más pacientes",
+     "Los más obedientes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Es el versículo central del mensaje: «los miembros del cuerpo que parecen más débiles son los más necesarios».",
+    "minute": 51
+   },
+   {
+    "question": "¿Qué animal puso Ana como ejemplo de que para crecer hay que pasar por una etapa vulnerable?",
+    "options": [
+     "La mariposa",
+     "El cangrejo",
+     "La tortuga",
+     "El águila"
+    ],
+    "correctIndex": 1,
+    "explanation": "El cangrejo tiene que soltar su caparazón para crecer, y durante ese tiempo queda expuesto.",
+    "minute": 52
+   },
+   {
+    "question": "¿Qué nombre le dio Agar a Dios en el desierto?",
+    "options": [
+     "El Dios que me ve",
+     "El Dios de los ejércitos",
+     "El Dios que provee",
+     "El Dios que me sana"
+    ],
+    "correctIndex": 0,
+    "explanation": "Agar lo llamó El Roi, «el Dios que me ve» (Génesis 16:13), cuando creía que todo había terminado.",
+    "minute": 57
+   },
+   {
+    "question": "¿Qué pidió Bartimeo cuando Jesús le preguntó qué quería?",
+    "options": [
+     "Tener una casa",
+     "Recibir una moneda",
+     "Seguirlo a Jerusalén",
+     "Recibir la vista"
+    ],
+    "correctIndex": 3,
+    "explanation": "Era un mendigo ciego. Jesús le devolvió la vista y, como dijo Ana, también la dignidad.",
+    "minute": 63
+   },
+   {
+    "question": "Según Lucas 2:7, ¿dónde acostó María a Jesús al nacer?",
+    "options": [
+     "En una cesta",
+     "En una cama del mesón",
+     "En un pesebre",
+     "En el templo"
+    ],
+    "correctIndex": 2,
+    "explanation": "«Lo acostó en un pesebre porque no había lugar para ellos en el mesón».",
+    "minute": 80
+   },
+   {
+    "question": "¿A qué país tuvo que huir la familia de Jesús?",
+    "options": [
+     "A Siria",
+     "A Egipto",
+     "A Babilonia",
+     "A Moab"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un ángel avisó a José en sueños de que Herodes buscaría al niño para matarlo (Mateo 2:13).",
+    "minute": 82
+   },
+   {
+    "question": "¿Qué dijo Ana que debe ser la iglesia?",
+    "options": [
+     "Un lugar perfecto",
+     "Un lugar silencioso",
+     "Un lugar para expertos",
+     "Un lugar seguro"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un lugar seguro donde cada familia pueda pedir ayuda sin sentir vergüenza.",
+    "minute": 74
+   }
+  ],
+  "intermedio": [
+   {
+    "question": "En el sueño, ¿en qué se fijó la mujer que se enfadó al llegar a la piscina?",
+    "options": [
+     "En la lámpara rota, y no en el niño",
+     "En el joven que lo había empujado",
+     "En que faltaban coches para todos",
+     "En que el grupo llegaba tarde"
+    ],
+    "correctIndex": 0,
+    "explanation": "«El niño ni lo veía, ella la lámpara». Le importaba más el objeto que la persona asustada.",
+    "minute": 47
+   },
+   {
+    "question": "¿Qué hizo el joven del sueño cuando supo que el niño tenía autismo?",
+    "options": [
+     "Se marchó sin hablar",
+     "Culpó a los padres",
+     "Le pidió disculpas",
+     "Le compró otra lámpara"
+    ],
+    "correctIndex": 2,
+    "explanation": "No lo sabía. Por eso Ana le dice: «antes de reaccionar, piensa que nadie va por ti».",
+    "minute": 48
+   },
+   {
+    "question": "¿Por qué nos cuesta mostrarnos vulnerables, según la predicación?",
+    "options": [
+     "Porque la Biblia nos pide que seamos siempre fuertes",
+     "Porque tenemos miedo a que nos hagan daño",
+     "Porque a nadie le interesa escucharnos",
+     "Porque creemos que es cosa de niños"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nos protegemos para que nadie use nuestra debilidad en contra nuestra, pero sin ese paso no crecemos.",
+    "minute": 52
+   },
+   {
+    "question": "¿Qué representa la lámpara con la que todos nacemos?",
+    "options": [
+     "El conocimiento que vamos adquiriendo con los años",
+     "Las buenas obras que hacemos en la vida",
+     "Los dones y talentos que Dios reparte",
+     "La inocencia y la confianza con las que llegamos"
+    ],
+    "correctIndex": 3,
+    "explanation": "Nacemos sin prejuicios. Las palabras, la impaciencia o el rechazo de otros van rompiendo esa lámpara.",
+    "minute": 53
+   },
+   {
+    "question": "¿Qué cuatro grupos forman el «cuarteto de la vulnerabilidad» del Antiguo Testamento?",
+    "options": [
+     "Niño, anciano, preso y soldado herido en guerra",
+     "Profeta, sacerdote, rey y siervo del templo",
+     "Huérfano, viuda, extranjero y pobre o enfermo",
+     "Ciego, sordo, cojo y leproso"
+    ],
+    "correctIndex": 2,
+    "explanation": "Son las cuatro áreas en las que la Biblia muestra a Dios como defensor del vulnerable.",
+    "minute": 55
+   },
+   {
+    "question": "¿Qué peligro corría Moisés al nacer?",
+    "options": [
+     "Su familia había sido expulsada al desierto de Moab",
+     "Una hambruna había dejado a su pueblo sin alimento",
+     "Sus hermanos querían venderlo como esclavo",
+     "Había un decreto de muerte contra los niños de su pueblo"
+    ],
+    "correctIndex": 3,
+    "explanation": "El faraón había mandado matar a los niños varones hebreos (Éxodo 1). Aun así, Dios guardó su vida.",
+    "minute": 58
+   },
+   {
+    "question": "¿Por qué Rut no era bien aceptada en Israel?",
+    "options": [
+     "Porque había abandonado a su esposo",
+     "Porque estaba enferma de lepra",
+     "Porque era extranjera, de Moab",
+     "Porque se negó a trabajar"
+    ],
+    "correctIndex": 2,
+    "explanation": "Siendo moabita y viuda, Dios la eligió para formar parte de la genealogía de Jesús.",
+    "minute": 59
+   },
+   {
+    "question": "¿Qué enseña la historia de Job sobre el sufrimiento injusto, según Ana?",
+    "options": [
+     "Que es válido lamentarse y llevar la queja al Señor",
+     "Que siempre es un castigo por algo que hicimos",
+     "Que hay que callar y no mostrar nunca el dolor",
+     "Que se supera antes si uno se aparta de todos"
+    ],
+    "correctIndex": 0,
+    "explanation": "«La historia de Job valida el lamento». Dios es quien puede acercarse a nosotros en ese momento.",
+    "minute": 61
+   },
+   {
+    "question": "¿Por qué la mujer con flujo de sangre vivía apartada?",
+    "options": [
+     "Porque debía mucho dinero",
+     "Porque se la consideraba impura",
+     "Porque había negado a Dios",
+     "Porque era extranjera"
+    ],
+    "correctIndex": 1,
+    "explanation": "La ley la declaraba impura, pero Jesús permitió que se acercara tanto como para tocar su manto.",
+    "minute": 62
+   },
+   {
+    "question": "¿Qué necesitaba el niño del sueño cuando se rompió la lámpara?",
+    "options": [
+     "Que alguien avisara enseguida a los responsables",
+     "Que alguien lo tomara de la mano y lo acompañara",
+     "Que alguien le explicara en qué se había equivocado",
+     "Que alguien arreglara la lámpara cuanto antes"
+    ],
+    "correctIndex": 1,
+    "explanation": "No necesitaba un «es que no cuidas las cosas», sino ayuda para llegar a su destino.",
+    "minute": 65
+   },
+   {
+    "question": "Según la predicación, ¿quién está llamado a restaurar las lámparas rotas?",
+    "options": [
+     "Solo los profesionales de la salud mental",
+     "Cada persona por su propia cuenta",
+     "El cuerpo de Cristo, es decir, todos",
+     "Solo los pastores de la iglesia"
+    ],
+    "correctIndex": 2,
+    "explanation": "Los pastores hacen su parte, pero la respuesta nos toca a todos como cuerpo de Cristo.",
+    "minute": 69
+   },
+   {
+    "question": "¿Qué propuso Ana si alguien te cuenta un problema y no sabes qué decirle?",
+    "options": [
+     "Cambiar de tema para que no se ponga triste",
+     "Contarle un problema tuyo que sea más grave",
+     "Enviarla directamente a hablar con los pastores",
+     "Orar por esa persona y quedar otro día con ella"
+    ],
+    "correctIndex": 3,
+    "explanation": "«Voy a orar por ti y quedamos tal día a tomarnos un café». Se trata de no escurrir el bulto.",
+    "minute": 70
+   },
+   {
+    "question": "¿Qué nos dice que María y José ofrecieran dos tórtolas en lugar de un cordero?",
+    "options": [
+     "Que eran una familia pobre",
+     "Que el cordero estaba prohibido",
+     "Que tenían mucha prisa por volver a casa",
+     "Que no conocían bien la ley"
+    ],
+    "correctIndex": 0,
+    "explanation": "La ley permitía llevar dos aves a quien no podía pagar un cordero (Levítico 12:8 y Lucas 2:24).",
+    "minute": 81
+   },
+   {
+    "question": "Según Mateo 25, ¿a quién ayudamos cuando ayudamos al más insignificante?",
+    "options": [
+     "A nosotros mismos",
+     "Al mismo Jesús",
+     "A nuestros antepasados",
+     "A los ángeles"
+    ],
+    "correctIndex": 1,
+    "explanation": "«Cuando hicieron alguna de estas cosas al más insignificante de estos, mis hermanos, me lo hicieron a mí».",
+    "minute": 88
+   },
+   {
+    "question": "¿Cómo resumió Ana toda la predicación?",
+    "options": [
+     "La vulnerabilidad es un lugar de encuentro con Jesús",
+     "La vulnerabilidad es un error que hay que corregir",
+     "La vulnerabilidad es una señal de que nos falta fe",
+     "La vulnerabilidad es una etapa que pasa con la edad"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dijo que quería que esa frase fuera el resumen: no es un error a corregir, es un lugar de encuentro.",
+    "minute": 73
+   }
+  ],
+  "completo": [
+   {
+    "question": "¿Qué une la imagen del cangrejo con la vida cristiana?",
+    "options": [
+     "Para crecer hay que apartarse un tiempo de los demás",
+     "Para crecer hay que soltar la coraza y quedar expuesto",
+     "Para crecer hay que endurecerse ante los golpes ajenos",
+     "Para crecer hay que caminar siempre hacia delante"
+    ],
+    "correctIndex": 1,
+    "explanation": "Si la capa dura no cae, el cangrejo no crece. Sin pasar por la vulnerabilidad, tampoco nosotros.",
+    "minute": 52
+   },
+   {
+    "question": "¿Qué advertencia encuentra Ana en Deuteronomio, los Salmos y los profetas?",
+    "options": [
+     "No se puede orar por otros sin haber ayunado",
+     "No se puede servir a Dios sin haber estudiado",
+     "No se puede ayudar a otros sin tener recursos",
+     "No se puede amar a Dios e ignorar al vulnerable"
+    ],
+    "correctIndex": 3,
+    "explanation": "«Nadie puede amar a Dios mientras se ignora o se oprime al vulnerable».",
+    "minute": 56
+   },
+   {
+    "question": "¿Qué tienen en común Agar, Moisés, Rut y Job en esta predicación?",
+    "options": [
+     "Todos perdieron a sus hijos y su casa",
+     "Todos llegaron a ser reyes o jueces",
+     "Eran vulnerables y Dios no los abandonó",
+     "Todos eran extranjeros en Israel"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cada historia muestra a un Dios que ve la fragilidad de la persona y actúa en medio de ella.",
+    "minute": 57
+   },
+   {
+    "question": "Ana dijo que Jesús le devolvió a Bartimeo algo más que la vista. ¿Qué?",
+    "options": [
+     "La dignidad y un lugar en la sociedad",
+     "El perdón de quienes lo mandaron callar",
+     "Un puesto entre los doce discípulos",
+     "El dinero que había perdido mendigando"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dependía de una limosna al borde del camino. Al sanarlo, Jesús le devolvió también su sitio entre los demás.",
+    "minute": 64
+   },
+   {
+    "question": "¿Por qué reaccionamos mal ante comportamientos que no entendemos, según Ana?",
+    "options": [
+     "Porque la Biblia nos enseña a corregirlos",
+     "Porque lo desconocido nos produce miedo",
+     "Porque casi siempre se hacen a propósito",
+     "Porque nadie nos ha pedido permiso antes"
+    ],
+    "correctIndex": 1,
+    "explanation": "«Lo que no conocemos, lo que nos desconcierta nos produce miedo», y de ahí vienen el rechazo y la distancia.",
+    "minute": 66
+   },
+   {
+    "question": "¿Para qué habló Ana de los baños, la calefacción y las sillas nuevas?",
+    "options": [
+     "Para mostrar cuánto nos atrae lo cómodo",
+     "Para explicar cómo se organiza el culto",
+     "Para criticar que se gaste en el local",
+     "Para pedir una ofrenda para las obras"
+    ],
+    "correctIndex": 0,
+    "explanation": "Damos por hecho lo cómodo, y cuando alguien llega con un dolor que nos incomoda, nos apartamos.",
+    "minute": 67
+   },
+   {
+    "question": "¿Qué pregunta le dejó a Ana la reacción de la mujer del sueño?",
+    "options": [
+     "¿Por qué Dios permite que se rompan las cosas que más queremos?",
+     "¿Quién debe pagar lo que se rompe por descuido de un niño?",
+     "¿Cómo evitamos que se rompan las cosas de la iglesia otra vez?",
+     "¿Cuidamos primero a las personas o que nada altere lo nuestro?"
+    ],
+    "correctIndex": 3,
+    "explanation": "Podemos defender planes, horarios y objetos con toda nuestra energía y pasar por alto a quien sufre.",
+    "minute": 70
+   },
+   {
+    "question": "¿Qué relación hay entre «ser» y «hacer» en este mensaje?",
+    "options": [
+     "Importa el ser; el hacer es secundario",
+     "El hacer demuestra cuánto vale cada uno",
+     "El ser depende de los dones recibidos",
+     "Ser y hacer pesan exactamente lo mismo"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cada persona vale porque Dios la creó y la formó, no por lo que aporta o lo bien que lo hace.",
+    "minute": 71
+   },
+   {
+    "question": "¿Qué pregunta debería hacerse la iglesia ante alguien con necesidades especiales?",
+    "options": [
+     "¿Cómo hacemos para que no moleste a los demás?",
+     "¿Qué necesita para poder estar y participar aquí?",
+     "¿Cuándo estará preparado para venir al culto?",
+     "¿Quién se ocupa de atenderlo fuera del salón?"
+    ],
+    "correctIndex": 1,
+    "explanation": "La pregunta no es cómo evitar que nos incomode, sino qué necesita para sentirse cuidado y participar.",
+    "minute": 73
+   },
+   {
+    "question": "Cuando Ana dice «la iglesia», ¿a quién se dirige?",
+    "options": [
+     "Al edificio y a quienes lo mantienen",
+     "A otras iglesias que no acogen bien",
+     "A cada persona que escucha, y a sí misma",
+     "A los líderes que toman las decisiones"
+    ],
+    "correctIndex": 2,
+    "explanation": "«Tú eres la iglesia, yo soy la iglesia. No estoy hablando en algo general […] quiero hablarte a ti».",
+    "minute": 73
+   },
+   {
+    "question": "¿Por qué comparó Ana a Jesús con un gobernante muy poderoso?",
+    "options": [
+     "Para contrastar el poder humano con un Dios que nace frágil",
+     "Para mostrar que Jesús también vivió rodeado de protección",
+     "Para enseñar que el dinero es siempre señal de bendición",
+     "Para explicar que los cristianos deben participar en política"
+    ],
+    "correctIndex": 0,
+    "explanation": "Frente a palacios, ejércitos y riqueza, el Rey de reyes entró en el mundo como un bebé dependiente.",
+    "minute": 78
+   },
+   {
+    "question": "¿Qué quiso decir Ana con que la fragilidad de Jesús «no era poética ni simbólica»?",
+    "options": [
+     "Que duró nada más que la noche de su nacimiento",
+     "Que fue real: necesitó pañales, comida y cuidados",
+     "Que los evangelios la contaron con mucho adorno",
+     "Que solo se entiende si se estudia en griego"
+    ],
+    "correctIndex": 1,
+    "explanation": "Era una fragilidad material. Como cualquier bebé, dependía por completo de que un adulto lo cuidara.",
+    "minute": 79
+   },
+   {
+    "question": "¿Qué experiencia de Jesús lo acerca a quienes han dejado su país?",
+    "options": [
+     "Fue enviado a estudiar al extranjero",
+     "Viajó con los magos hasta su tierra",
+     "Tuvo que huir y vivir como refugiado",
+     "Nació lejos porque así lo pidió José"
+    ],
+    "correctIndex": 2,
+    "explanation": "Desde pequeño supo lo que era ser desplazado de su tierra para salvar la vida (Mateo 2:13-14).",
+    "minute": 82
+   },
+   {
+    "question": "Si Jesús necesitó que alguien le pusiera pañales, ¿qué conclusión saca Ana para nosotros?",
+    "options": [
+     "Que debemos valernos solos cuanto antes",
+     "Que solo los niños merecen ser cuidados",
+     "Que pedir ayuda demuestra poca fe",
+     "Que tenemos permiso para pedir ayuda"
+    ],
+    "correctIndex": 3,
+    "explanation": "Belén nos da permiso para reconocer nuestros límites en vez de vivir de las apariencias.",
+    "minute": 84
+   },
+   {
+    "question": "Según Ana, ¿cuál es la invitación más profunda de esta Navidad?",
+    "options": [
+     "Ser más fuertes ante los problemas",
+     "Ser más alegres y celebrar en grande",
+     "Ser más humanos y cuidar lo frágil",
+     "Ser más generosos con los regalos"
+    ],
+    "correctIndex": 2,
+    "explanation": "El gozo y la paz también vienen con Jesús, pero la invitación es a hacernos más sensibles.",
+    "minute": 85
+   },
+   {
+    "question": "¿Qué puso Ana como ejemplo de «ser familia en Cristo»?",
+    "options": [
+     "Sentarse siempre cerca de las mismas personas del culto",
+     "Celebrar juntos los cumpleaños aunque haya que endeudarse",
+     "Quedarse con el hijo de unos amigos para que descansen",
+     "Hacer un buen regalo de Navidad a quienes te ayudaron"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ese gesto fue sanador para su familia: «eso no tiene precio, eso es ser familia en Cristo».",
+    "minute": 86
+   },
+   {
+    "question": "«Dios no te tiene en esta iglesia para sentirte bien». ¿Para qué, entonces?",
+    "options": [
+     "Porque así aprendes a obedecer",
+     "Porque debes ganarte el cielo",
+     "Porque hacen falta más actividades",
+     "Porque alguien te necesita"
+    ],
+    "correctIndex": 3,
+    "explanation": "La frase completa termina así: «Dios te tiene en esta iglesia porque alguien te necesita».",
+    "minute": 87
+   },
+   {
+    "question": "Cuando alguien abre su corazón contigo, ¿cómo invita Ana a entenderlo?",
+    "options": [
+     "Como Jesús eligiéndote para ser útil",
+     "Como una carga que conviene repartir",
+     "Como un asunto que toca al pastor",
+     "Como una prueba de tu paciencia"
+    ],
+    "correctIndex": 0,
+    "explanation": "Antes de derivarlo a otro, invita a preguntarse: «Jesús, ¿eres tú usándome para esta vida?».",
+    "minute": 88
+   },
+   {
+    "question": "En Mateo 25, ¿qué sorprende a los justos cuando el Rey les habla?",
+    "options": [
+     "Que el Rey no recuerda lo que hicieron",
+     "Que otros recibieron más que ellos",
+     "Que debían haber ayudado mucho más",
+     "Que sirvieron a Jesús sin darse cuenta"
+    ],
+    "correctIndex": 3,
+    "explanation": "Preguntan «¿en qué momento te vimos con hambre?». Lo habían atendido a él al cuidar a los más pequeños.",
+    "minute": 88
+   },
+   {
+    "question": "En su versión de «María, ¿sabías que…?», ¿cómo es el amor de Jesús por los niños con autismo?",
+    "options": [
+     "Los ama igual, aunque desde una mayor distancia",
+     "No les exige cambiar: los encuentra donde están",
+     "Les promete que serán como los demás niños",
+     "Los espera hasta que aprendan a comportarse bien"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un amor «firme, tierno y personal», «que no exige que cambien, sino que los encuentra exactamente donde están».",
+    "minute": 90
+   }
+  ]
+ }
+}

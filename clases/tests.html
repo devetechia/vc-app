@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tests - Academia Biblica</title>
-    <link rel="stylesheet" href="styles.css?v=3.0.0">
+    <link rel="stylesheet" href="styles.css?v=3.1.0">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d1d31">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -117,7 +117,8 @@
             <!-- QUIZ RESULT -->
             <div id="quizResult" class="quiz-zona" style="display:none;">
                 <div class="quiz-result" id="quizResultContent"></div>
-                <div style="text-align:center; margin-top:24px; display:flex; gap:12px; justify-content:center;">
+                <div style="text-align:center; margin-top:24px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                    <button class="btn btn-primary" id="btnOtherLevel" style="display:none;">Probar otro nivel</button>
                     <button class="btn btn-outline" id="btnBackToList">Volver a la lista</button>
                     <a href="estudio.html" class="btn btn-primary" id="btnBackToStudy">Ver estudio de la predicacion</a>
                 </div>
@@ -141,6 +142,13 @@
         let currentVideoId = '';
         let currentVideoTitle = '';
         let answers = [];
+        let currentLevels = null;
+        let currentLevel = '';
+        const NIVELES = [
+            { id: 'basico', nombre: 'Básico', texto: 'Lo esencial de la predicación: qué se contó y la idea principal.' },
+            { id: 'intermedio', nombre: 'Intermedio', texto: 'El porqué de cada historia y lo que enseña.' },
+            { id: 'completo', nombre: 'Completo', texto: 'Para profundizar, relacionar ideas y llevarlas a la vida.' }
+        ];
 
         // Load sermon list
         fetchYouTubeVideos(50).then(({ items: videos }) => {
@@ -202,6 +210,19 @@
             currentQuiz = [];
             answers = [];
             pendingQuizTranscript = '';
+            currentLevels = null;
+            currentLevel = '';
+            document.getElementById('btnSubmitQuiz').style.display = 'none';
+            document.getElementById('btnOtherLevel').style.display = 'none';
+            document.getElementById('quizProgress').innerHTML = '';
+            const preparado = await cargarCuestionario(videoId);
+            if (preparado) {
+                currentLevels = preparado.levels;
+                document.getElementById('quizPlayTitle').textContent = title;
+                document.getElementById('btnBackToStudy').href = `estudio.html?id=${videoId}`;
+                mostrarNiveles();
+                return;
+            }
 
             if (typeof NO_TRANSCRIPT_IDS !== 'undefined' && NO_TRANSCRIPT_IDS.includes(videoId)) {
                 document.getElementById('quizContainer').innerHTML = '<div class="empty-state"><h3>Sin transcripcion</h3><p>Este video no tiene transcripcion disponible para generar preguntas.</p></div>';
@@ -272,6 +293,60 @@
                     document.getElementById('quizContainer').innerHTML = '<div class="empty-state"><h3>Error</h3><p>No se pudo generar el test. Verifica tu conexion.</p></div>';
                 }
             }
+        }
+
+        // Tests ya preparados: archivo fijo en cuestionarios/, sin llamar a la IA
+        async function cargarCuestionario(videoId) {
+            try {
+                const r = await fetch(`cuestionarios/${encodeURIComponent(videoId)}.json`);
+                if (!r.ok) return null;
+                const datos = await r.json();
+                return datos && datos.levels ? datos : null;
+            } catch { return null; }
+        }
+
+        function mostrarNiveles() {
+            currentQuiz = [];
+            answers = [];
+            currentLevel = '';
+            document.getElementById('quizSelect').style.display = 'none';
+            document.getElementById('quizManual').style.display = 'none';
+            document.getElementById('quizResult').style.display = 'none';
+            document.getElementById('quizPlay').style.display = 'block';
+            document.getElementById('btnSubmitQuiz').style.display = 'none';
+            document.getElementById('quizProgress').innerHTML = '';
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = `
+                <p class="niveles-intro">Elige un nivel. Las preguntas son distintas en cada uno y al terminar verás la explicación de todas las respuestas.</p>
+                <div class="niveles">
+                    ${NIVELES.filter(n => currentLevels[n.id]).map(n => `
+                        <button class="nivel" data-nivel="${n.id}">
+                            <span class="nivel-num">${currentLevels[n.id].length}</span>
+                            <span class="nivel-info"><strong>${n.nombre}</strong><span>${n.texto}</span></span>
+                        </button>
+                    `).join('')}
+                </div>
+                <div class="niveles-volver"><button class="btn btn-outline" id="btnNivelesVolver">Volver a la lista</button></div>`;
+            container.querySelectorAll('.nivel').forEach(b => b.addEventListener('click', () => {
+                currentLevel = b.dataset.nivel;
+                currentQuiz = currentLevels[currentLevel];
+                renderQuizQuestions();
+                document.getElementById('quizPlay').scrollIntoView();
+            }));
+            document.getElementById('btnNivelesVolver').addEventListener('click', volverALista);
+            document.getElementById('quizPlay').scrollIntoView();
+        }
+
+        function renderRepaso() {
+            return `<div class="repaso"><h3>Repasa tus respuestas</h3>${currentQuiz.map((q, i) => {
+                const bien = answers[i] === q.correctIndex;
+                return `<div class="repaso-item ${bien ? 'bien' : 'mal'}">
+                    <p class="repaso-pregunta">${i + 1}. ${escapeHtml(q.question)}</p>
+                    ${bien ? '' : `<p>Tu respuesta: ${escapeHtml(q.options[answers[i]])}</p>`}
+                    <p><strong>${bien ? 'Has acertado' : 'Respuesta correcta'}:</strong> ${escapeHtml(q.options[q.correctIndex])}</p>
+                    <p>${escapeHtml(q.explanation)}</p>
+                </div>`;
+            }).join('')}</div>`;
         }
 
         async function generateQuizFromManual(transcriptText) {
@@ -371,9 +446,10 @@
                 dot.classList.add(isCorrect ? 'correct' : 'incorrect');
             });
 
+            const nivel = NIVELES.find(n => n.id === currentLevel);
             const result = {
                 videoId: currentVideoId,
-                title: currentVideoTitle,
+                title: nivel ? `${currentVideoTitle} · Nivel ${nivel.nombre.toLowerCase()}` : currentVideoTitle,
                 score: correct,
                 total: currentQuiz.length,
                 date: new Date().toISOString()
@@ -387,16 +463,21 @@
                 <div class="quiz-score">${correct}/${currentQuiz.length}</div>
                 <p class="quiz-score-label">${correct === currentQuiz.length ? 'Excelente! Perfecto!' : correct >= currentQuiz.length * 0.7 ? 'Muy bien!' : 'Sigue estudiando!'}</p>
                 <p style="color:var(--text-muted); margin-top:16px;">${Math.round(correct / currentQuiz.length * 100)}% de aciertos</p>
+                ${nivel ? renderRepaso() : ''}
             `;
+            document.getElementById('btnOtherLevel').style.display = nivel ? 'inline-flex' : 'none';
+            document.getElementById('quizResult').scrollIntoView();
         });
 
-        document.getElementById('btnBackToList').addEventListener('click', () => {
+        document.getElementById('btnOtherLevel').addEventListener('click', mostrarNiveles);
+        document.getElementById('btnBackToList').addEventListener('click', volverALista);
+        function volverALista() {
             document.getElementById('quizSelect').style.display = 'block';
             document.getElementById('quizPlay').style.display = 'none';
             document.getElementById('quizResult').style.display = 'none';
             document.getElementById('btnSubmitQuiz').style.display = 'none';
             renderQuizHistory();
-        });
+        }
     </script>
 </body>
 </html>

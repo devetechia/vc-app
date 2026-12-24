@@ -1,0 +1,553 @@
+{
+ "videoId": "tnQFJ6ivq-o",
+ "title": "El poder de la oreja",
+ "preacher": "Miguel Calviño",
+ "levels": {
+  "basico": [
+   {
+    "question": "¿Qué pasaje bíblico leyó el pastor Miguel al empezar?",
+    "options": [
+     "Mateo 26:14",
+     "Juan 18:10",
+     "Marcos 9:23",
+     "Lucas 7:11"
+    ],
+    "correctIndex": 1,
+    "explanation": "Es el momento del arresto de Jesús, cuando Pedro saca la espada.",
+    "minute": 25
+   },
+   {
+    "question": "¿Quién le cortó la oreja al siervo del sumo sacerdote?",
+    "options": [
+     "Simón Pedro",
+     "Judas Iscariote",
+     "Un soldado romano",
+     "Juan"
+    ],
+    "correctIndex": 0,
+    "explanation": "«Simón Pedro, que tenía una espada, la desenvainó e hirió al siervo del sumo sacerdote».",
+    "minute": 26
+   },
+   {
+    "question": "¿Cómo se llamaba el siervo herido?",
+    "options": [
+     "Bartimeo",
+     "Marcos",
+     "Malco",
+     "Caifás"
+    ],
+    "correctIndex": 2,
+    "explanation": "Juan 18:10 da su nombre: «y el siervo se llamaba Malco».",
+    "minute": 26
+   },
+   {
+    "question": "¿Qué oreja le cortaron?",
+    "options": [
+     "La izquierda",
+     "La derecha",
+     "Las dos",
+     "El texto no lo dice"
+    ],
+    "correctIndex": 1,
+    "explanation": "El pastor pidió fijarse en ese detalle, porque tenía un significado especial.",
+    "minute": 26
+   },
+   {
+    "question": "En la predicación, ¿qué cayó al suelo junto con la oreja de Malco?",
+    "options": [
+     "Sus monedas",
+     "Su túnica",
+     "Sus sueños",
+     "Su espada"
+    ],
+    "correctIndex": 2,
+    "explanation": "«No solo cayó una oreja, sino que cayeron al piso los sueños de ese niño».",
+    "minute": 31
+   },
+   {
+    "question": "¿Quién le devolvió la oreja a Malco?",
+    "options": [
+     "El sumo sacerdote",
+     "Jesús",
+     "Un médico",
+     "Pedro"
+    ],
+    "correctIndex": 1,
+    "explanation": "Jesús se la puso otra vez en su lugar. Lucas 22:51 cuenta que tocó su oreja y lo sanó.",
+    "minute": 33
+   },
+   {
+    "question": "¿Qué objeto pidió prestado el pastor para explicar el mensaje?",
+    "options": [
+     "Un teléfono móvil",
+     "Un reloj de pulsera",
+     "Un juego de llaves",
+     "Una tarjeta de crédito"
+    ],
+    "correctIndex": 3,
+    "explanation": "La tarjeta llevaba el nombre de su dueño, igual que tu sueño lleva el tuyo.",
+    "minute": 34
+   },
+   {
+    "question": "¿Qué frase pidió que repitiera la iglesia?",
+    "options": [
+     "«Mi sueño regresará»",
+     "«Mi casa está en paz»",
+     "«Mi fuerza volverá»",
+     "«Mi día ya llegó»"
+    ],
+    "correctIndex": 0,
+    "explanation": "Es la respuesta de fe a la idea de que el sueño sigue teniendo tu nombre.",
+    "minute": 37
+   },
+   {
+    "question": "¿A quién iba a enterrar la viuda de Naín?",
+    "options": [
+     "A su hijo",
+     "A su hermano",
+     "A su esposo",
+     "A su padre"
+    ],
+    "correctIndex": 0,
+    "explanation": "Era lo último que le quedaba. Con él iba a enterrar también sus sueños (Lucas 7:12).",
+    "minute": 51
+   },
+   {
+    "question": "¿Qué fue lo primero que Jesús le dijo a la viuda?",
+    "options": [
+     "«Ten paciencia»",
+     "«Vuelve a casa»",
+     "«Sígueme»",
+     "«No llores»"
+    ],
+    "correctIndex": 3,
+    "explanation": "Parecía una frase fuera de lugar en un entierro, pero Jesús iba a cambiar la situación (Lucas 7:13).",
+    "minute": 52
+   }
+  ],
+  "intermedio": [
+   {
+    "question": "Según el pastor, ¿qué soñaba con llegar a ser Malco?",
+    "options": [
+     "Soldado del templo",
+     "Maestro de la ley",
+     "Discípulo de Jesús",
+     "Sumo sacerdote"
+    ],
+    "correctIndex": 3,
+    "explanation": "El pastor lo presenta como un joven que seguía al sumo sacerdote con ese anhelo. La Biblia no lo cuenta: es su forma de ilustrarlo.",
+    "minute": 27
+   },
+   {
+    "question": "¿Por qué quiso Malco estar en el arresto de Jesús, según el relato del pastor?",
+    "options": [
+     "Para vengarse de Pedro y los discípulos",
+     "Para ver con sus propios ojos un milagro",
+     "Para demostrar su fidelidad al sumo sacerdote",
+     "Para avisar a tiempo a Jesús de que venían a por él"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pensó que así seguiría creciendo y acercándose a su sueño.",
+    "minute": 29
+   },
+   {
+    "question": "¿En qué se parecían Malco y Pedro aquella noche?",
+    "options": [
+     "Los dos querían demostrar fidelidad",
+     "Los dos iban armados con espada",
+     "Los dos tenían miedo a los soldados",
+     "Los dos querían detener el arresto"
+    ],
+    "correctIndex": 0,
+    "explanation": "Uno al sumo sacerdote y el otro a Jesús. Pedro lo hizo con un impulso que dejó a otro herido.",
+    "minute": 30
+   },
+   {
+    "question": "¿Por qué perder la oreja derecha acababa con el sueño de Malco?",
+    "options": [
+     "Porque era la señal de los esclavos libres",
+     "Porque con ella se juraba ante el rey",
+     "Porque sin ella no podía empuñar un arma",
+     "Porque en ella se ungía al sacerdote"
+    ],
+    "correctIndex": 3,
+    "explanation": "El pastor lo relaciona con la consagración de Aarón: lóbulo derecho, pulgar derecho y dedo gordo del pie derecho (Levítico 8).",
+    "minute": 31
+   },
+   {
+    "question": "En la consagración del sacerdote, ¿qué significaba la oreja para el pastor?",
+    "options": [
+     "La paciencia para escuchar quejas",
+     "La obediencia a las autoridades",
+     "La capacidad de oír la voz de Dios",
+     "La capacidad de guardar secretos"
+    ],
+    "correctIndex": 2,
+    "explanation": "Por eso el mensaje se titula «El poder de una oreja»: sin oír a Dios, el sueño cae al suelo.",
+    "minute": 31
+   },
+   {
+    "question": "¿Qué hicieron los que rodeaban a Malco cuando fue herido?",
+    "options": [
+     "Atacaron todos a Pedro",
+     "Nada: se quedaron mirando",
+     "Recogieron su oreja",
+     "Lo llevaron a su casa"
+    ],
+    "correctIndex": 1,
+    "explanation": "Iba con un grupo de soldados, pero nadie movió un dedo. Solo Jesús actuó.",
+    "minute": 32
+   },
+   {
+    "question": "¿Qué quiso enseñar el pastor con la tarjeta prestada?",
+    "options": [
+     "Que las deudas nos impiden alcanzar los sueños",
+     "Que Dios multiplica lo que damos en la ofrenda",
+     "Que no hay que prestar dinero ni a los amigos",
+     "Que lo tuyo lleva tu nombre aunque lo use otro"
+    ],
+    "correctIndex": 3,
+    "explanation": "Podía llevarse la tarjeta a otro país, pero seguiría teniendo el nombre de su dueño.",
+    "minute": 35
+   },
+   {
+    "question": "«Para el que cree todo es posible». ¿Qué límite puso el pastor a esa frase?",
+    "options": [
+     "Que no beneficie a nadie más",
+     "Que esté dentro de la voluntad de Dios",
+     "Que se pida siempre con ayuno y en grupo",
+     "Que se cumpla antes de un año"
+    ],
+    "correctIndex": 1,
+    "explanation": "«No lo que se me dé la gana a mí». Creer no es imponerle a Dios nuestros caprichos.",
+    "minute": 38
+   },
+   {
+    "question": "¿Qué sueño tenía Miguel a los 12 años?",
+    "options": [
+     "Ser misionero",
+     "Tener una familia",
+     "Viajar a España",
+     "Ser futbolista"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le decían que sería «el tío solterón». Con los años formó una familia que sirve a Dios.",
+    "minute": 41
+   },
+   {
+    "question": "¿Por qué no podía entrar Miguel a la reunión de oración con el misionero?",
+    "options": [
+     "Porque estaba castigado",
+     "Porque había llegado tarde",
+     "Porque era demasiado pequeño",
+     "Porque no sabía orar"
+    ],
+    "correctIndex": 2,
+    "explanation": "La reunión era para mayores de 13 años y él tenía 9.",
+    "minute": 42
+   },
+   {
+    "question": "¿Qué hizo Miguel al ver que no podía entrar en aquella habitación?",
+    "options": [
+     "Escuchó desde la puerta y entró a escondidas",
+     "Se marchó a casa y oró en su cuarto",
+     "Pidió permiso a su padre y esperó fuera un buen rato",
+     "Convenció al misionero para que lo dejara"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pegó la oreja a la puerta y entró cuando todos cerraron los ojos. Perseguía lo que anhelaba.",
+    "minute": 43
+   },
+   {
+    "question": "¿Qué dijo la mujer que abrazó a Miguel cuando era niño?",
+    "options": [
+     "«Este niño viajará por muchos países»",
+     "«Estoy abrazando al que será como su padre»",
+     "«Estoy abrazando al futuro hombre de Dios»",
+     "«Este niño necesita mucha disciplina»"
+    ],
+    "correctIndex": 2,
+    "explanation": "Aquellas palabras, dijo, hicieron que su oreja «volviera a su lugar».",
+    "minute": 45
+   },
+   {
+    "question": "¿Cómo se sentía Miguel en su familia cuando era pequeño?",
+    "options": [
+     "Como el que debía ser pastor",
+     "Como el que nunca llegaría a nada",
+     "Como el responsable de sus hermanos",
+     "Como el preferido de sus padres"
+    ],
+    "correctIndex": 1,
+    "explanation": "Buscaba fuera de casa la aceptación que no encontraba dentro.",
+    "minute": 47
+   },
+   {
+    "question": "¿Quién intercedió para que Miguel pudiera ir al seminario?",
+    "options": [
+     "Su madre",
+     "Su abuela",
+     "El misionero",
+     "Su hermano mayor"
+    ],
+    "correctIndex": 0,
+    "explanation": "Su padre le había dicho que no. Su madre, «la intercesora» de la casa, habló con él.",
+    "minute": 49
+   },
+   {
+    "question": "¿Qué tuvo que cruzar la viuda de Naín para encontrarse con Jesús?",
+    "options": [
+     "La puerta de la ciudad",
+     "El mar de Galilea",
+     "El patio grande del templo",
+     "El río Jordán"
+    ],
+    "correctIndex": 0,
+    "explanation": "El pastor la llama «la puerta de la fe»: al otro lado estaba Jesús.",
+    "minute": 53
+   }
+  ],
+  "completo": [
+   {
+    "question": "¿Cuál es la idea central de esta predicación?",
+    "options": [
+     "Los sueños son un estorbo para la vida espiritual",
+     "Jesús puede levantar los sueños que cayeron al suelo",
+     "Cada uno debe luchar solo para recuperar lo que ha perdido",
+     "Hay que conformarse cuando un sueño se pierde"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lo que Jesús hizo con la oreja de Malco es la imagen de lo que puede hacer con un sueño caído.",
+    "minute": 33
+   },
+   {
+    "question": "¿Qué detalle hace más sorprendente que Jesús sanara a Malco?",
+    "options": [
+     "Que Malco venía con quienes iban a arrestarlo",
+     "Que Malco se lo había pedido de rodillas y con fe",
+     "Que Malco era pariente de uno de los doce",
+     "Que Malco ya lo había seguido en Galilea"
+    ],
+    "correctIndex": 0,
+    "explanation": "Jesús tuvo misericordia de alguien que estaba en el bando contrario.",
+    "minute": 29
+   },
+   {
+    "question": "En la explicación sobre Levítico, ¿qué representaban el pulgar y el dedo gordo del pie?",
+    "options": [
+     "Identidad y estabilidad",
+     "Justicia y perdón",
+     "Trabajo y descanso diario",
+     "Fuerza y humildad"
+    ],
+    "correctIndex": 0,
+    "explanation": "Junto con la oreja, que es oír a Dios, forman lo que un sacerdote necesitaba según el pastor.",
+    "minute": 31
+   },
+   {
+    "question": "¿Qué diferencia hay entre quien roba el sueño y Jesús?",
+    "options": [
+     "Uno lo esconde y Jesús lo reparte entre todos",
+     "Uno lo usa para sí y Jesús lo devuelve a su lugar",
+     "Uno lo destruye y Jesús lo cambia por otro mucho mejor",
+     "Uno lo critica y Jesús lo guarda hasta el final"
+    ],
+    "correctIndex": 1,
+    "explanation": "Quien se lleva lo tuyo lo aprovecha para él. Jesús recoge del suelo lo que cayó y te lo devuelve.",
+    "minute": 35
+   },
+   {
+    "question": "El pastor imagina a Malco entrando a ser consagrado. ¿Qué diría a los que lo miraban?",
+    "options": [
+     "«Nadie me ayudó»",
+     "«Pedro me la debía»",
+     "«Él me la puso»",
+     "«Yo me la curé»"
+    ],
+    "correctIndex": 2,
+    "explanation": "El propio pastor avisó: «esta es mi imaginación». Le sirve para mostrar a Malco como testigo de Jesús.",
+    "minute": 37
+   },
+   {
+    "question": "¿Por qué es importante saber que la escena de Malco consagrado es imaginada?",
+    "options": [
+     "Porque significa que la sanidad tampoco ocurrió",
+     "Porque obliga a descartar toda la predicación",
+     "Porque demuestra que Malco no existió nunca en la realidad",
+     "Porque distingue lo que dice la Biblia de una ilustración"
+    ],
+    "correctIndex": 3,
+    "explanation": "La Biblia cuenta la herida y la sanidad. Lo que pasó después con Malco no lo cuenta.",
+    "minute": 38
+   },
+   {
+    "question": "Según el pastor, ¿por qué algunos sueños no se hacen realidad?",
+    "options": [
+     "Porque Dios solo cumple unos pocos",
+     "Porque se los contamos a demasiada gente",
+     "Porque empezamos a soñar muy tarde",
+     "Porque no los perseguimos como deberíamos"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lo dijo al recordar cómo buscó la manera de entrar en aquella reunión con 9 años.",
+    "minute": 42
+   },
+   {
+    "question": "¿Qué papel tienen las palabras de otros en el testimonio de Miguel?",
+    "options": [
+     "Solo sirvieron para que se alejara de la iglesia",
+     "No le afectaron nunca, ni las buenas ni las malas palabras",
+     "Unas tiraron su sueño y otras lo levantaron",
+     "Solo le influyeron las que venían de su padre"
+    ],
+    "correctIndex": 2,
+    "explanation": "Oyó que nunca llegaría a nada, y también que era un futuro hombre de Dios.",
+    "minute": 45
+   },
+   {
+    "question": "¿Qué puede aprender una familia del testimonio sobre la infancia de Miguel?",
+    "options": [
+     "Que conviene comparar a los hermanos",
+     "Que un niño absorbe si es aceptado o no",
+     "Que los niños olvidan pronto lo que oyen",
+     "Que con la aceptación de fuera es suficiente"
+    ],
+    "correctIndex": 1,
+    "explanation": "«Todo eso un niño lo va absorbiendo». Buscaba demostrar en casa quién era.",
+    "minute": 47
+   },
+   {
+    "question": "¿Cómo recibió Miguel el llamado a servir a Dios?",
+    "options": [
+     "Lo soñó varias noches seguidas en el seminario",
+     "Oyó una voz mientras trabajaba rodeado de niños",
+     "Lo leyó en una carta que le mandó un misionero americano",
+     "Se lo comunicó su padre delante de la iglesia"
+    ],
+    "correctIndex": 1,
+    "explanation": "Trabajaba en una piscina y, en medio del ruido, solo oía: «Miguel, quiero que me sirvas».",
+    "minute": 49
+   },
+   {
+    "question": "¿Qué relación hay entre aquella llamada en la piscina y el tema de la oreja?",
+    "options": [
+     "El ruido siempre impide que Dios nos hable",
+     "Solo se oye a Dios cuando estamos orando en el templo",
+     "Oír la voz de Dios es lo que pone en marcha el sueño",
+     "Dios habla únicamente a los que son sacerdotes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Entre los gritos de los niños distinguió una voz. Salió de allí «con ese sueño».",
+    "minute": 49
+   },
+   {
+    "question": "En Naín se encuentran dos grupos. ¿Qué los diferencia?",
+    "options": [
+     "Uno va llorando y el otro viene con Jesús",
+     "Uno es de judíos y el otro de romanos",
+     "Uno sale a pelear y el otro viene buscando la paz",
+     "Uno es de ricos y el otro es de pobres"
+    ],
+    "correctIndex": 0,
+    "explanation": "Uno acompaña un entierro y el otro celebra. Se cruzan justo en la puerta de la ciudad.",
+    "minute": 52
+   },
+   {
+    "question": "¿Qué significa «cruzar la puerta de la fe» en este mensaje?",
+    "options": [
+     "Hacerse miembro de una iglesia cuanto antes",
+     "Dejar atrás para siempre la ciudad en la que uno creció",
+     "Esperar en casa hasta que cambie la situación",
+     "Decidirse a creer y salir al encuentro de Jesús"
+    ],
+    "correctIndex": 3,
+    "explanation": "La viuda se encontró con Jesús al cruzar la puerta. El pastor invita a dar ese paso creyendo.",
+    "minute": 53
+   },
+   {
+    "question": "¿Qué tienen en común Malco y la viuda de Naín?",
+    "options": [
+     "Los dos formaban parte del grupo cercano de los discípulos",
+     "Jesús intervino cuando daban su sueño por perdido",
+     "Los dos recibieron primero una dura corrección",
+     "Los dos buscaron a Jesús durante mucho tiempo"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ninguno de los dos pidió ayuda en el relato. Fue Jesús quien se acercó y actuó.",
+    "minute": 54
+   },
+   {
+    "question": "«No es una palabra profética esta». ¿Qué aclaró el pastor con eso?",
+    "options": [
+     "Que ya no estaba tan seguro de su propia fe",
+     "Que la Biblia ya no habla hoy",
+     "Que expresaba el deseo de su corazón",
+     "Que el mensaje era solo para él"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dijo que era un deseo suyo, creyendo que también es el de Dios. Fue honesto sobre lo que afirmaba.",
+    "minute": 56
+   },
+   {
+    "question": "En la oración final, ¿qué cosas dijo que pueden arrebatarnos un sueño?",
+    "options": [
+     "La duda, los temores y otras personas",
+     "El dinero, el trabajo y el descanso",
+     "La edad, los estudios y la distancia de casa",
+     "El silencio, la música y la rutina"
+    ],
+    "correctIndex": 0,
+    "explanation": "Las nombró una por una, pidiendo en cada caso que el sueño vuelva a su lugar.",
+    "minute": 58
+   },
+   {
+    "question": "¿Qué ejemplos de sueños mencionó el pastor al orar?",
+    "options": [
+     "Victorias, premios y reconocimiento",
+     "Estudios, idiomas y un buen puesto de trabajo",
+     "Sanidad, familia y matrimonio restaurados",
+     "Fama, viajes y una casa más grande"
+    ],
+    "correctIndex": 2,
+    "explanation": "También habló de liberación y de economía. Cada uno puede ponerle el nombre de su necesidad.",
+    "minute": 59
+   },
+   {
+    "question": "Al despedir, ¿qué matiz añadió el pastor de la iglesia sobre soñar?",
+    "options": [
+     "Que primero se cumplen los de otros",
+     "Que los sueños se guarden en secreto",
+     "Que es mejor no soñar nunca demasiado alto",
+     "Que sean sueños grandes, pero en Dios"
+    ],
+    "correctIndex": 3,
+    "explanation": "«No lo que nosotros queramos, sino sueños en Dios». Coincide con lo dicho sobre la voluntad de Dios.",
+    "minute": 62
+   },
+   {
+    "question": "Según la despedida, ¿qué no debemos entregar a nadie?",
+    "options": [
+     "El derecho a robarnos los sueños y el gozo",
+     "El dinero que guardamos para la familia",
+     "La responsabilidad de cuidar y educar a los hijos",
+     "El tiempo que dedicamos a descansar"
+    ],
+    "correctIndex": 0,
+    "explanation": "«No le entreguemos a nadie algo que Jesús compró en la cruz por cada uno de nosotros».",
+    "minute": 63
+   },
+   {
+    "question": "Un amigo te dice: «Ya es tarde para lo mío». ¿Qué respuesta va más con este mensaje?",
+    "options": [
+     "«Olvídalo y busca algo más fácil, así no sufres tanto»",
+     "«Quítaselo cuanto antes a quien lo tenga, porque te pertenece»",
+     "«Si de verdad tuvieras fe, ya se te habría cumplido»",
+     "«Ponlo en manos de Jesús: tu sueño aún lleva tu nombre»"
+    ],
+    "correctIndex": 3,
+    "explanation": "El mensaje anima a creer sin culpar a quien sufre, y deja en manos de Jesús devolver lo perdido.",
+    "minute": 54
+   }
+  ]
+ }
+}

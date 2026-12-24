@@ -859,7 +859,7 @@ mark {
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 /* Test en curso y resultado: aire bajo la cabecera */
-.quiz-zona { padding-top: 3rem; }
+.quiz-zona { padding-top: 3rem; scroll-margin-top: 90px; }
 .sermon-badge.watched { left: auto; right: 12px; background: var(--marino); }
 
 /* Buscadores y filtros */
@@ -867,3 +867,22 @@ mark {
 .notes-controls .search-bar { max-width: none; margin: 0; }
 select.btn { font-family: inherit; }
 select.btn:hover { background: var(--crema); color: var(--text); }
+
+/* Niveles y repaso de los tests preparados */
+.niveles-intro { text-align: center; color: var(--text-muted); margin-bottom: 20px; }
+.niveles { display: flex; flex-direction: column; gap: 12px; }
+.nivel { display: flex; align-items: center; gap: 20px; width: 100%; padding: 20px 24px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); font-family: inherit; font-size: 16px; text-align: left; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.nivel:hover, .nivel:focus-visible { border-color: var(--azul); background: var(--crema); }
+.nivel-num { font-family: var(--titulos); font-size: 40px; font-weight: 700; line-height: 1; color: var(--azul-osc); min-width: 52px; text-align: center; }
+.nivel-info { display: flex; flex-direction: column; gap: 2px; }
+.nivel-info strong { font-family: var(--titulos); font-size: 20px; }
+.nivel-info span { color: var(--text-muted); }
+.niveles-volver { text-align: center; margin-top: 24px; }
+.repaso { max-width: 700px; margin: 32px auto 0; text-align: left; }
+.repaso h3 { font-family: var(--titulos); font-size: 22px; margin-bottom: 16px; }
+.repaso-item { padding: 16px 0; border-top: 1px solid var(--border); line-height: 1.55; }
+.repaso-item p + p { margin-top: 6px; }
+.repaso-pregunta { font-weight: 600; }
+.repaso-item.bien strong { color: var(--success); }
+.repaso-item.mal strong { color: var(--error); }
+@media (max-width: 600px) { .quiz-result { padding: 24px 18px; } .nivel { padding: 16px; gap: 14px; } }
