@@ -169,7 +169,7 @@ style.textContent = `
 document.head.appendChild(style);
 
 // ===== YOUTUBE API CONFIG =====
-const YT_API_KEY = 'AIzaSyBcbSSyNgUn5yiVxQJ0-yTUj1eVEU1dCu8';
+const YT_API_KEY = ''; // retirada: no publicar claves en el repo
 const YT_CHANNEL_ID = 'UCRpj-vU_Nu6UaxJJvGI7jAA';
 
 async function fetchLatestVideos(maxResults = 4) {
@@ -182,6 +182,7 @@ async function fetchLatestVideos(maxResults = 4) {
 function loadSermons() {
     const list = document.querySelector('.sermons-list');
     if (!list) return;
+    if (!YT_API_KEY) { initSermonClicks(); return; }
 
     fetchLatestVideos(4).then(videos => {
         list.innerHTML = videos.map((item, i) => {
