@@ -41,8 +41,10 @@ Hay sueños que caen al suelo por lo que otros hacen o dicen, como cayó la orej
 
 **Para entenderlo.** El significado de cada parte es la aplicación del pastor. El texto describe el gesto, pero no lo explica.
 
-### 4. «Para el que cree todo es posible» (Marcos 9:23)
-**Cómo lo usó.** Para animar a creer, con un límite claro: todo lo que esté dentro de la voluntad de Dios, «no lo que se me dé la gana a mí».
+### 4. Marcos 9:23
+> «Si puedes creer, al que cree todo le es posible».
+
+**Cómo lo usó.** Lo citó como «para el que cree todo es posible», para animar a creer, con un límite claro: todo lo que esté dentro de la voluntad de Dios, «no lo que se me dé la gana a mí».
 
 **Contexto bíblico.** Jesús se lo dice al padre de un muchacho enfermo, que responde: «Creo; ayuda mi incredulidad».
 

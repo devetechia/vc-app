@@ -5,7 +5,7 @@ Borradores de estudios biblicos (version Windows). NO publica: deja borradores p
 Pipeline por video nuevo (publicado hace >= 2 dias):
   1. Lista de videos: GET {FLY_API_URL}/api/videos (deduplica reconexiones de directos)
   2. Salta si ya existe clases/estudios/<id>.md (publicado) o clases/borradores/<id>.md
-  3. Transcripcion: GET {FLY_API_URL}/api/transcript?videoId=... (cadena de fallbacks con proxy)
+  3. Transcripcion: GET {FLY_API_URL}/api/transcript?videoId=...; si falla, subtitulos de YouTube desde el PC y, por ultimo, audio + Whisper
   4. Estudio: NVIDIA (NVIDIA_MODEL) streaming, thinking=false, max_tokens=40000,
      transcripcion ENTERA (el principio suele ser alabanza y anuncios), continuacion si se trunca
   5. Limpia '## Oracion sugerida' y pasa el control automatico (control_estudio.py)
@@ -157,12 +157,45 @@ def get_transcript(video_id):
             return tr
         return None
     except urllib.error.HTTPError:
-        log("    sin transcripcion en la API; se intenta Whisper local")
+        log("    sin transcripcion en la API")
     except Exception as e:
         log(f"    transcript error: {type(e).__name__}: {str(e)[:120]}")
+    tr = get_transcript_subtitulos(video_id)
+    if tr:
+        return tr
     if ENV.get("WHISPER_FALLBACK", "1") != "1":
         return None
     return get_transcript_whisper(video_id)
+
+
+def texto_json3(contenido):
+    """Texto de unos subtitulos de YouTube en formato json3."""
+    lineas = ("".join(s.get("utf8", "") for s in e.get("segs", [])).strip()
+              for e in json.loads(contenido).get("events", []))
+    return " ".join(" ".join(x for x in lineas if x).split())
+
+
+def get_transcript_subtitulos(video_id):
+    """Fallback: subtitulos de YouTube desde este PC, sin cookies (la API de Fly se bloquea a veces)."""
+    import tempfile
+    try:
+        import yt_dlp
+        with tempfile.TemporaryDirectory() as tmp:
+            opts = {"skip_download": True, "writesubtitles": True, "writeautomaticsub": True,
+                    "subtitleslangs": ["es"], "subtitlesformat": "json3", "quiet": True, "no_warnings": True,
+                    "noprogress": True, "socket_timeout": 30, "outtmpl": str(Path(tmp) / "s")}
+            with yt_dlp.YoutubeDL(opts) as ydl:
+                ydl.download([f"https://www.youtube.com/watch?v={video_id}"])
+            archivo = next(Path(tmp).glob("*.json3"), None)
+            text = texto_json3(archivo.read_text(encoding="utf-8")) if archivo else ""
+    except Exception as e:
+        log(f"    subtitulos fallo: {type(e).__name__}: {str(e)[:150]}")
+        return None
+    if len(text) <= 500:
+        log("    sin subtitulos en YouTube")
+        return None
+    log(f"    subtitulos de YouTube: {len(text)} chars")
+    return text
 
 
 def get_transcript_whisper(video_id):

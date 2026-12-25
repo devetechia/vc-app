@@ -26,7 +26,7 @@ La vulnerabilidad no es un error que haya que corregir, sino un lugar de encuent
 **Para entenderlo.** El versículo no dice que haya que soportar al débil, sino que el cuerpo lo necesita. Sin él, la iglesia está incompleta.
 
 ### 2. Lucas 2:7
-> «Y dio a luz a su primogénito, y lo envolvió en pañales, y lo acostó en un pesebre, porque no había lugar para ellos en el mesón».
+> «Y dio a luz a su hijo primogénito, y lo envolvió en pañales, y lo acostó en un pesebre, porque no había lugar para ellos en el mesón».
 
 **Cómo lo usó.** Se detuvo en los pañales: «Un Dios que necesita pañales». La fragilidad de Jesús fue real, no una forma poética de hablar.
 
@@ -53,16 +53,16 @@ La vulnerabilidad no es un error que haya que corregir, sino un lugar de encuent
 **Para entenderlo.** Quien ha tenido que dejar su tierra encuentra en Jesús a alguien que pasó por lo mismo.
 
 ### 5. Mateo 25:34-40
-> «Cuando hicieron alguna de estas cosas al más insignificante de estos, mis hermanos, me lo hicieron a mí».
+> «De cierto os digo que en cuanto lo hicisteis a uno de estos mis hermanos más pequeños, a mí lo hicisteis» (Mateo 25:40).
 
-**Cómo lo usó.** Como conclusión: quien se acerca al vulnerable se encuentra con Jesús.
+**Cómo lo usó.** Como conclusión: quien se acerca al vulnerable se encuentra con Jesús. Leyó otra versión, que dice «al más insignificante».
 
 **Contexto bíblico.** Es la escena del juicio de las naciones, en la última enseñanza larga de Jesús antes de la cruz en este evangelio.
 
 **Para entenderlo.** Los justos se sorprenden: no sabían que estaban sirviendo al Rey. No ayudaban para ganar puntos.
 
 ### Historias bíblicas que mencionó
-- **Agar:** llamó a Dios «el Dios que me ve» (Génesis 16:13). Más tarde, expulsada con su hijo, Dios volvió a encontrarla en el desierto (Génesis 21:14-19).
+- **Agar:** le puso nombre a Dios (Génesis 16:13). Ana lo explicó como «el Dios que me ve». Más tarde, expulsada con su hijo, Dios volvió a encontrarla en el desierto (Génesis 21:14-19).
 - **Moisés:** nació con un decreto de muerte sobre los niños de su pueblo, y Dios guardó su vida (Éxodo 1 y 2).
 - **Rut:** viuda, pobre y extranjera, y aun así forma parte de la genealogía de Jesús (Rut 1 a 4; Mateo 1:5).
 - **Job:** lo perdió todo. Su historia, dijo Ana, «valida el lamento».

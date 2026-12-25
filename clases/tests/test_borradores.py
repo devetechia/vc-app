@@ -64,3 +64,20 @@ def test_la_web_no_genera_estudios_al_momento():
     for nombre in ("estudio.html", "script.js"):
         assert "/api/study" not in (web / nombre).read_text(encoding="utf-8")
     assert "Estudio en preparación" in (web / "estudio.html").read_text(encoding="utf-8")
+
+
+def test_si_la_api_falla_usa_los_subtitulos_del_pc(monkeypatch):
+    def api_caida(*a, **k):
+        raise gen.urllib.error.HTTPError("u", 500, "bloqueada", None, None)
+    monkeypatch.setattr(gen, "log", lambda m: None)
+    monkeypatch.setattr(gen, "http_get_json", api_caida)
+    monkeypatch.setattr(gen, "get_transcript_whisper", lambda v: "audio")
+    monkeypatch.setattr(gen, "get_transcript_subtitulos", lambda v: "subtitulos")
+    assert gen.get_transcript("x") == "subtitulos"
+    monkeypatch.setattr(gen, "get_transcript_subtitulos", lambda v: None)
+    assert gen.get_transcript("x") == "audio"
+
+
+def test_lee_los_subtitulos_de_youtube():
+    json3 = '{"events":[{"id":1},{"segs":[{"utf8":"Dios"},{"utf8":" no"}]},{"segs":[{"utf8":"\\n"}]},{"segs":[{"utf8":"falla"}]}]}'
+    assert gen.texto_json3(json3) == "Dios no falla"
