@@ -397,11 +397,6 @@ async function callServerAI(endpoint, payload) {
     throw new Error(data.error || 'Error en la IA');
 }
 
-// ===== BIBLICAL STUDY =====
-async function generateBiblicalStudy(transcript, videoTitle, videoId = '') {
-    return await callServerAI('/api/study', { transcript: transcript || '', title: videoTitle, videoId });
-}
-
 // ===== QUIZ GENERATOR =====
 async function generateQuiz(transcript, videoTitle, videoId = '') {
     return await callServerAI('/api/quiz', { transcript: transcript || '', title: videoTitle, videoId });
@@ -580,14 +575,12 @@ function renderMarkdown(text) {
 }
 
 // ===== ESTUDIO PUBLICADO (markdown estático, sin IA en el momento) =====
+// Devuelve null si aun no esta publicado; lanza un error si falla la carga.
 async function fetchPublishedStudy(videoId) {
-    try {
-        const res = await fetch('estudios/' + encodeURIComponent(videoId) + '.md', { cache: 'no-store' });
-        if (!res.ok) return null;
-        return await res.text();
-    } catch (e) {
-        return null;
-    }
+    const res = await fetch('estudios/' + encodeURIComponent(videoId) + '.md', { cache: 'no-store' });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.text();
 }
 
 function renderPublishedStudy(md) {
@@ -595,12 +588,6 @@ function renderPublishedStudy(md) {
     if (!container) return;
     const content = container.querySelector('.published-study-content');
     if (content) content.innerHTML = renderMarkdown(md);
-    const loading = document.getElementById('studyLoading');
-    const results = document.getElementById('studyResults');
-    const error = document.getElementById('studyError');
-    if (loading) loading.style.display = 'none';
-    if (results) results.style.display = 'none';
-    if (error) error.style.display = 'none';
     container.style.display = 'block';
 }
 
@@ -638,19 +625,6 @@ function getQuizHistory() { return getStorage('academia_quizzes') || []; }
 function saveQuizResult(result) { const q = getQuizHistory(); q.unshift(result); setStorage('academia_quizzes', q.slice(0, 50)); }
 
 // ===== DATA LAYER: Supabase (logged in) or localStorage (guest) =====
-async function getCachedStudy(videoId) {
-    const local = getStorage('academia_study_' + videoId);
-    if (local) return local;
-    if (typeof isLoggedIn === 'function' && isLoggedIn() && typeof getStudyFromDB === 'function') {
-        try {
-            const db = await getStudyFromDB(videoId);
-            if (db) { setStorage('academia_study_' + videoId, db); return db; }
-        } catch {}
-    }
-    return null;
-}
-function setCachedStudy(videoId, data) { setStorage('academia_study_' + videoId, data); if (typeof isLoggedIn === 'function' && isLoggedIn()) { saveStudyToDB(videoId, '', data).catch(()=>{}); } }
-
 async function getCachedQuiz(videoId) {
     const local = getStorage('academia_quiz_' + videoId);
     if (local) return local;
@@ -845,38 +819,6 @@ function _showNextToast() {
         toast.classList.remove('show');
         setTimeout(_showNextToast, 300);
     }, 2500);
-}
-
-function renderStudyResults(containerId, aiResponse) {
-    const parsed = parseAIResponse(aiResponse);
-
-    const summaryEl = document.querySelector(`#${containerId} #bibleSummary .bible-section-content`);
-    const messageEl = document.querySelector(`#${containerId} #bibleMessage .bible-section-content`);
-    const contextEl = document.querySelector(`#${containerId} #bibleContext .bible-section-content`);
-    const studyEl = document.querySelector(`#${containerId} #bibleStudy .bible-section-content`);
-
-    if (summaryEl) summaryEl.innerHTML = renderMarkdown(parsed.summary);
-    if (messageEl) messageEl.innerHTML = renderMarkdown(parsed.message);
-    if (contextEl) contextEl.innerHTML = renderMarkdown(parsed.context);
-    if (studyEl) studyEl.innerHTML = renderMarkdown(parsed.study);
-
-    const versesList = document.querySelector(`#${containerId} #bibleVerses .bible-verses-list`);
-    if (versesList) {
-        const versesData = parsed.verses;
-        if (Array.isArray(versesData) && versesData.length > 0) {
-            versesList.innerHTML = versesData.map(v => `
-                <div class="bible-verse-card">
-                    <span class="bible-verse-ref">${escapeHtml(v.reference || 'Versiculo')}</span>
-                    <p class="bible-verse-text">${escapeHtml(v.text || '')}</p>
-                    <p class="bible-verse-explain">${escapeHtml(v.explanation || '')}</p>
-                </div>
-            `).join('');
-        } else if (typeof versesData === 'string' && versesData.length > 0) {
-            versesList.innerHTML = `<div class="bible-verse-card"><div class="bible-section-content">${renderMarkdown(versesData)}</div></div>`;
-        } else {
-            versesList.innerHTML = '<p style="color:var(--text-muted)">Los versiculos se encuentran en la seccion de contexto.</p>';
-        }
-    }
 }
 
 // ===== VIDEO PROGRESS HELPERS =====

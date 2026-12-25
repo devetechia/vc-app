@@ -89,8 +89,8 @@
 
         <div id="noTranscriptNotice" style="display:none; padding:0 24px; margin-bottom:24px;">
             <div class="aviso-caja mal" style="max-width:700px; margin:0 auto;">
-                <p style="color:var(--error); font-size:1rem; font-weight:600; margin-bottom:4px;">Este video no tiene transcripcion disponible</p>
-                <p style="color:var(--text-muted); font-size:1rem;">La transcripcion de este video no esta disponible en las fuentes consultadas. Puedes ver el video en YouTube directamente.</p>
+                <p style="color:var(--error); font-size:1rem; font-weight:600; margin-bottom:4px;">Esta predicación no tiene estudio</p>
+                <p style="color:var(--text-muted); font-size:1rem;">No hemos podido obtener el texto de este vídeo. Puedes verlo y tomar apuntes.</p>
             </div>
         </div>
 
@@ -158,28 +158,9 @@
 
         <!-- STUDY PANEL -->
         <div class="studio-panel active" id="panel-study">
-            <div id="studyLoading" style="display:none;">
-                <div class="loading"><div class="loading-spinner"></div><p>Analizando con IA...</p><p class="loading-sub">Esto puede tardar 30-60 segundos</p></div>
-            </div>
-            <div id="studyNoTranscript" style="display:none; text-align:center; padding:32px 16px;">
-                <div class="aviso-caja" style="margin:12px auto;max-width:400px; margin:0 auto;">
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--azul-osc)" stroke-width="2" style="margin-bottom:12px;"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
-                    <h3 style="color:var(--azul-osc); margin-bottom:8px; font-size:1.1rem;">Necesitas la transcripcion</h3>
-                    <p style="color:var(--text-muted); font-size:1rem; margin-bottom:16px;">Para generar un estudio biblico real con versiculos y contexto, primero necesitamos la transcripcion del video.</p>
-                    <button class="btn btn-gold" id="btnLoadTranscriptForStudy">Cargar transcripcion ahora</button>
-                    <p style="color:var(--text-muted); font-size:1rem; margin-top:12px;">Esto activara la pestaña Transcripcion y cargara los subtitulos automaticamente.</p>
-                </div>
-            </div>
-            <div id="studyResults" style="display:none;">
-                <div style="display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; align-items:center;">
-                    <button class="btn-copy-study" id="btnCopyStudy">Copiar todo</button>
-                    <button class="btn btn-gold" id="btnStudyPdf">Descargar PDF</button>
-                </div>
-                <div class="bible-section" id="bibleSummary"><h3>Resumen</h3><div class="bible-section-content"></div></div>
-                <div class="bible-section" id="bibleMessage"><h3>Mensaje Principal</h3><div class="bible-section-content"></div></div>
-                <div class="bible-section" id="bibleVerses"><h3>Versiculos Mencionados</h3><div class="bible-verses-list"></div></div>
-                <div class="bible-section" id="bibleContext"><h3>Contexto y Explicacion</h3><div class="bible-section-content"></div></div>
-                <div class="bible-section" id="bibleStudy"><h3>Para Profundizar</h3><div class="bible-section-content"></div></div>
+            <div id="studyPending" class="aviso-caja" style="display:none; max-width:700px; margin:0 auto;">
+                <h3 style="color:var(--azul-osc); margin-bottom:8px; font-size:1.2rem;">Estudio en preparación</h3>
+                <p style="font-size:1rem; margin:0;">Cada estudio se revisa con la predicación antes de publicarlo. Mientras tanto, puedes ver el vídeo y tomar apuntes.</p>
             </div>
             <div id="publishedStudy" style="display:none;">
                 <div style="display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; align-items:center;">
@@ -189,7 +170,7 @@
                 <div class="bible-section"><div class="published-study-content"></div></div>
             </div>
             <div id="studyError" style="display:none;">
-                <div class="empty-state"><h3>Error</h3><p>No se pudo generar el estudio. Verifica tu conexion.</p><button class="btn btn-primary btn-sm" id="btnRetryStudy">Reintentar</button></div>
+                <div class="empty-state"><h3>No se pudo cargar el estudio</h3><p>Comprueba tu conexión e inténtalo de nuevo.</p><button class="btn btn-primary btn-sm" id="btnRetryStudy">Reintentar</button></div>
             </div>
         </div>
 
@@ -212,7 +193,7 @@
     </footer>
 
     <script src="supabase.js"></script>
-    <script src="script.js?v=3.0.0"></script>
+    <script src="script.js?v=3.1.0"></script>
     <script>
         const videoId = getUrlParam('id');
         if (!videoId) { window.location.href = 'predicaciones.html'; }
@@ -410,9 +391,7 @@
         document.getElementById('btnGoStudy')?.addEventListener('click', () => {
             document.querySelectorAll('.studio-panel').forEach(p => p.classList.remove('active'));
             document.getElementById('panel-study').classList.add('active');
-            const noT = document.getElementById('studyNoTranscript');
-            if (noT) noT.style.display = 'none';
-            startStudy(false);
+            startStudy();
         });
 
         document.getElementById('btnGoNotes')?.addEventListener('click', () => {
@@ -420,155 +399,33 @@
             document.getElementById('panel-notes').classList.add('active');
         });
 
-        // Bible Study
-        async function startStudy(force = false) {
-            const loading = document.getElementById('studyLoading');
-            const results = document.getElementById('studyResults');
-            const error = document.getElementById('studyError');
-            const noTranscript = document.getElementById('studyNoTranscript');
-
-            if (typeof NO_TRANSCRIPT_IDS !== 'undefined' && NO_TRANSCRIPT_IDS.includes(videoId)) {
-                loading.style.display = 'none';
-                results.style.display = 'none';
-                error.style.display = 'none';
-                if (noTranscript) noTranscript.style.display = 'block';
+        // Estudio: solo se muestra el que ya esta revisado y publicado
+        async function startStudy() {
+            const ver = id => ['publishedStudy', 'studyPending', 'studyError'].forEach(x => {
+                document.getElementById(x).style.display = x === id ? 'block' : 'none';
+            });
+            if (NO_TRANSCRIPT_IDS.includes(videoId)) {
+                document.getElementById('noTranscriptNotice').scrollIntoView({ block: 'center' });
                 return;
             }
-
-            if (!force) {
-                // 1) Estudio publicado (markdown estático, sin IA)
-                if (typeof fetchPublishedStudy === 'function') {
-                    const published = await fetchPublishedStudy(videoId);
-                    if (published) {
-                        if (typeof renderPublishedStudy === 'function') renderPublishedStudy(published);
-                        else renderStudyResults('studyResults', published);
-                        return;
-                    }
-                }
-                // 2) Caché local / por usuario
-                const cached = await getCachedStudy(videoId);
-                if (cached) {
-                    renderStudyResults('studyResults', cached);
-                    results.style.display = 'block';
-                    return;
-                }
-            }
-
-            loading.style.display = 'none';
-            results.style.display = 'none';
-            error.style.display = 'none';
-            const publishedEl = document.getElementById('publishedStudy');
-            if (publishedEl) publishedEl.style.display = 'none';
-            if (noTranscript) noTranscript.style.display = 'none';
-
-            // Auto-fetch transcript if not loaded yet
-            if (!rawEntries || rawEntries.length === 0) {
-                loading.style.display = 'block';
-                loading.querySelector('p').textContent = 'Obteniendo transcripcion...';
-                loading.querySelector('.loading-sub').textContent = 'Consultando YouTube...';
-                try {
-                    rawEntries = await getYouTubeTranscript(videoId);
-                    if (!rawEntries || rawEntries.length === 0) {
-                        loading.style.display = 'none';
-                        if (noTranscript) noTranscript.style.display = 'block';
-                        return;
-                    }
-                } catch (e) {
-                    console.error('Error fetching transcript:', e);
-                    loading.style.display = 'none';
-                    if (noTranscript) noTranscript.style.display = 'block';
-                    return;
-                }
-            }
-
-            const text = rawEntries ? rawEntries.map(e => e.text).join(' ').trim() : '';
-            if (!text) {
-                loading.style.display = 'none';
-                if (noTranscript) noTranscript.style.display = 'block';
-                return;
-            }
-
-            loading.style.display = 'block';
-            loading.querySelector('p').textContent = 'Analizando con IA...';
-            loading.querySelector('.loading-sub').textContent = 'Generando estudio biblico profundo...';
             try {
-                const title = document.getElementById('videoTitle').textContent;
-                const response = await generateBiblicalStudy(text, title, videoId);
-                if (text) setCachedStudy(videoId, response);
-                loading.style.display = 'none';
-                renderStudyResults('studyResults', response);
-                results.style.display = 'block';
-            } catch (err) {
-                console.error(err);
-                loading.style.display = 'none';
-                error.style.display = 'block';
+                const md = await fetchPublishedStudy(videoId);
+                if (md) renderPublishedStudy(md);
+                ver(md ? 'publishedStudy' : 'studyPending');
+            } catch (e) {
+                console.error('Error al cargar el estudio:', e);
+                ver('studyError');
             }
         }
 
-        function loadTranscriptThenStudy() {
-            document.querySelectorAll('.studio-tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.studio-panel').forEach(p => p.classList.remove('active'));
-            document.querySelector('[data-tab="transcript"]').classList.add('active');
-            document.getElementById('panel-transcript').classList.add('active');
-            document.getElementById('btnLoadTranscript').click();
-            let failed = false;
-            const check = setInterval(() => {
-                if (rawEntries && rawEntries.length) {
-                    clearInterval(check);
-                    document.querySelectorAll('.studio-tab').forEach(t => t.classList.remove('active'));
-                    document.querySelectorAll('.studio-panel').forEach(p => p.classList.remove('active'));
-                    document.querySelector('[data-tab="study"]').classList.add('active');
-                    document.getElementById('panel-study').classList.add('active');
-                    startStudy(false);
-                }
-            }, 500);
-            setTimeout(() => {
-                if (!failed && (!rawEntries || !rawEntries.length)) {
-                    failed = true;
-                    clearInterval(check);
-                    showToast('No se pudo cargar la transcripcion automaticamente. Pegala manualmente o intenta mas tarde.');
-                }
-            }, 25000);
-        }
-
-        document.getElementById('btnRetryStudy')?.addEventListener('click', () => startStudy(false));
-        document.getElementById('btnRegenerateStudy')?.addEventListener('click', () => {
-            try { localStorage.removeItem('academia_study_' + videoId); } catch {}
-            rawEntries = null;
-            startStudy(true);
-        });
-        document.getElementById('btnRegenerateStudyPublished')?.addEventListener('click', () => {
-            const publishedEl = document.getElementById('publishedStudy');
-            if (publishedEl) publishedEl.style.display = 'none';
-            rawEntries = null;
-            startStudy(true);
-        });
+        document.getElementById('btnRetryStudy').addEventListener('click', startStudy);
         document.getElementById('btnStudyPdfPublished')?.addEventListener('click', async () => {
             const title = document.getElementById('videoTitle')?.textContent || 'Estudio';
-            const md = await fetchPublishedStudy(videoId);
-            if (!md) { showToast('Estudio no disponible'); return; }
-            try { await exportStudyPDF(title, md); }
-            catch (e) { console.error(e); showToast('Error al generar PDF'); }
-        });
-        const btnLoadForStudy = document.getElementById('btnLoadTranscriptForStudy');
-        if (btnLoadForStudy) btnLoadForStudy.addEventListener('click', loadTranscriptThenStudy);
-
-        document.getElementById('btnCopyStudy').addEventListener('click', () => {
-            const results = document.getElementById('studyResults');
-            let text = '';
-            results.querySelectorAll('.bible-section').forEach(s => {
-                const h3 = s.querySelector('h3');
-                if (h3) text += h3.textContent + '\n\n';
-                const content = s.querySelector('.bible-section-content');
-                if (content) text += content.innerText + '\n\n';
-            });
-            navigator.clipboard.writeText(text.trim()).then(() => showToast('Copiado'));
-        });
-        document.getElementById('btnStudyPdf').addEventListener('click', async () => {
-            const cached = await getCachedStudy(videoId);
-            if (!cached) { showToast('Genera primero el estudio'); return; }
-            const title = document.getElementById('videoTitle').textContent;
-            try { await exportStudyPDF(title, cached); }
+            try {
+                const md = await fetchPublishedStudy(videoId);
+                if (!md) { showToast('Estudio no disponible'); return; }
+                await exportStudyPDF(title, md);
+            }
             catch (e) { console.error(e); showToast('Error al generar PDF'); }
         });
 
@@ -595,13 +452,6 @@
             }
         });
 
-        // Check if cached study exists - show study panel if so
-        (async () => {
-            if (await getCachedStudy(videoId)) {
-                document.querySelectorAll('.studio-panel').forEach(p => p.classList.remove('active'));
-                document.getElementById('panel-study').classList.add('active');
-            }
-        })();
     </script>
 </body>
 </html>

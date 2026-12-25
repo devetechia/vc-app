@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """
-Auto-sync de estudios biblicos (version Windows, pipeline verificada 2026-10-15).
+Borradores de estudios biblicos (version Windows). NO publica: deja borradores para revisar.
 
 Pipeline por video nuevo (publicado hace >= 2 dias):
   1. Lista de videos: GET {FLY_API_URL}/api/videos (deduplica reconexiones de directos)
-  2. Salta si clases/estudios/<id>.md ya existe
+  2. Salta si ya existe clases/estudios/<id>.md (publicado) o clases/borradores/<id>.md
   3. Transcripcion: GET {FLY_API_URL}/api/transcript?videoId=... (cadena de fallbacks con proxy)
   4. Estudio: NVIDIA (NVIDIA_MODEL) streaming, thinking=false, max_tokens=40000,
      transcripcion ENTERA (el principio suele ser alabanza y anuncios), continuacion si se trunca
-  5. Limpia '## Oracion sugerida', valida 12 secciones, guarda markdown
-  6. git add + commit + push
+  5. Limpia '## Oracion sugerida' y pasa el control automatico (control_estudio.py)
+  6. Guarda en clases/borradores/ (fuera de git y de la web): <id>.md, <id>.avisos.txt y <id>.transcripcion.txt
+
+Para publicar: se revisa el borrador con la transcripcion y la Biblia, se guarda en clases/estudios/<id>.md
+y, con el OK de Jorge, se sube.
 
 Ejecutar con: python3 auto_sync_studies.py   (solo stdlib; lee .env del directorio)
 Log: sync_studies.log
@@ -25,6 +28,8 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+from control_estudio import revisar
+
 try:
     sys.stdout.reconfigure(encoding="utf-8")
 except Exception:
@@ -32,6 +37,7 @@ except Exception:
 
 BASE = Path(__file__).parent
 LOG_FILE = BASE / "sync_studies.log"
+BORRADORES = BASE / "borradores"
 
 # --- .env (solo pares CLAVE=valor; el archivo esta en .gitignore) ---
 ENV = {}
@@ -409,20 +415,20 @@ def generate_study(title, transcript):
     return None
 
 
-def git_commit_push(paths):
-    if not paths:
-        return
-    try:
-        subprocess.run(["git", "add"] + paths, cwd=BASE, check=True)
-        msg = f"auto: generate {len(paths)} estudio(s) biblico(s)"
-        subprocess.run(["git", "commit", "-m", msg], cwd=BASE, check=True)
-        r = subprocess.run(["git", "push", "origin", "master"], cwd=BASE, capture_output=True, text=True)
-        if r.returncode == 0:
-            log("git: push OK")
-        else:
-            log(f"git: push fallo (r.returncode) — pendiente manual: {r.stderr.strip()[:150]}")
-    except subprocess.CalledProcessError as e:
-        log(f"git error: {e}")
+def guardar_borrador(vid, title, md, transcript):
+    """Guarda el borrador y sus avisos. El .md va el ultimo: si existe, el borrador esta completo."""
+    avisos = revisar(title, md, transcript)
+    secs = count_sections(md)
+    if secs < len(REQUIRED):
+        avisos.insert(0, f"Secciones incompletas: {secs} de {len(REQUIRED)}")
+    BORRADORES.mkdir(exist_ok=True)
+    (BORRADORES / f"{vid}.transcripcion.txt").write_text(transcript, encoding="utf-8")
+    (BORRADORES / f"{vid}.avisos.txt").write_text(
+        f"{title}\nhttps://www.youtube.com/watch?v={vid}\n\n"
+        + "".join(f"- {a}\n" for a in avisos)
+        + "- Siempre: comprobar cada versiculo con la Biblia (este control no lo hace)\n", encoding="utf-8")
+    (BORRADORES / f"{vid}.md").write_text(md, encoding="utf-8")
+    return avisos
 
 
 def main():
@@ -447,11 +453,15 @@ def run_sync():
         sys.exit(1)
     log(f"{len(videos)} videos con >= {MIN_AGE_DAYS} dias")
 
+    pendientes = 0
     for v in videos:
         vid = v.get("id")
         title = v.get("title", "")
         out = BASE / "estudios" / f"{vid}.md"
         if out.exists() and out.stat().st_size > 1000:
+            continue
+        if (BORRADORES / f"{vid}.md").exists():
+            pendientes += 1
             continue
         log(f"[{vid}] {title[:70]}")
         heartbeat_lock()
@@ -465,19 +475,15 @@ def run_sync():
             if not md:
                 log("    generacion fallo; se reintentara en la proxima ejecucion")
                 continue
-            secs = count_sections(md)
-            out.parent.mkdir(exist_ok=True)
-            out.write_text(md, encoding="utf-8")
-            rel = f"estudios/{vid}.md"  # git se ejecuta con cwd=BASE (clases/)
-            log(f"    guardado ({len(md)} chars, {secs}/{len(REQUIRED)} secciones)")
-            if secs < len(REQUIRED):
-                log("    AVISO: secciones incompletas")
-            # commit+push por video: si el proceso muere, no se pierde lo generado
-            git_commit_push([rel])
+            avisos = guardar_borrador(vid, title, md, tr)
+            pendientes += 1
+            log(f"    borrador guardado ({len(md)} chars, {len(avisos)} avisos); falta revisarlo")
         except Exception as e:
             log(f"    ERROR en {vid}: {type(e).__name__}: {str(e)[:200]}")
             continue
         time.sleep(3)
+    if pendientes:
+        log(f"{pendientes} borrador(es) por revisar en {BORRADORES}")
     log("=== fin sync ===")
 
 
