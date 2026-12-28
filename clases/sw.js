@@ -1,5 +1,5 @@
 // Service Worker - Academia Bíblica
-const CACHE_NAME = 'academia-biblica-v2';
+const CACHE_NAME = 'academia-biblica-v3';
 const PRECACHE_ASSETS = [
     '/',
     '/index.html',
@@ -9,6 +9,7 @@ const PRECACHE_ASSETS = [
     '/tests.html',
     '/styles.css',
     '/script.js',
+    '/instalar.js',
     '/manifest.json',
     '/logos/app-icono-192.png'
 ];
@@ -31,38 +32,28 @@ self.addEventListener('activate', (event) => {
     );
 });
 
+// Primero la red, para ver siempre la versión publicada; la copia guardada solo sin conexión
 self.addEventListener('fetch', (event) => {
     const url = new URL(event.request.url);
 
-    // No interceptar peticiones a la API o recursos externos en vivo si fallan
-    if (url.pathname.startsWith('/api/')) {
+    // Solo ficheros propios: la API, YouTube y Supabase van directos a la red
+    if (event.request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/')) {
         return;
     }
 
     event.respondWith(
-        caches.match(event.request).then((cachedResponse) => {
-            if (cachedResponse) {
-                // Stale-while-revalidate: devolver de caché y actualizar en segundo plano si hay red
-                fetch(event.request).then((networkResponse) => {
-                    if (networkResponse && networkResponse.status === 200 && event.request.method === 'GET') {
-                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, networkResponse));
-                    }
-                }).catch(() => { /* Sin conexión, no pasa nada */ });
-                return cachedResponse;
+        fetch(event.request).then((networkResponse) => {
+            if (networkResponse.status === 200) {
+                const copia = networkResponse.clone();
+                event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copia)));
             }
-
-            return fetch(event.request).then((networkResponse) => {
-                if (networkResponse && networkResponse.status === 200 && event.request.method === 'GET') {
-                    const responseClone = networkResponse.clone();
-                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
-                }
-                return networkResponse;
-            }).catch(() => {
-                // Si la navegación a una página HTML falla sin red, devolver index.html de la caché
-                if (event.request.mode === 'navigate') {
-                    return caches.match('/index.html');
-                }
-            });
+            return networkResponse;
+        }).catch(async () => {
+            const guardada = await caches.match(event.request)
+                || await caches.match(event.request, { ignoreSearch: true });
+            if (guardada) return guardada;
+            if (event.request.mode === 'navigate') return caches.match('/index.html');
+            return Response.error();
         })
     );
 });

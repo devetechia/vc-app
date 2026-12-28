@@ -886,3 +886,5 @@ select.btn:hover { background: var(--crema); color: var(--text); }
 .repaso-item.bien strong { color: var(--success); }
 .repaso-item.mal strong { color: var(--error); }
 @media (max-width: 600px) { .quiz-result { padding: 24px 18px; } .nivel { padding: 16px; gap: 14px; } }
+.instalar-app { margin-top: 14px; }
+.instalar-app p { margin-top: 8px; font-size: .95rem; }

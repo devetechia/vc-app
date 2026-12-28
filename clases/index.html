@@ -78,6 +78,10 @@
             <div id="liveBadge" style="display:none;">
                 <a href="predicaciones.html#directo" class="btn btn-primary btn-directo"><span class="live-dot"></span> EN DIRECTO: <span id="liveBadgeTitle">Ver ahora</span></a>
             </div>
+            <div id="instalarApp" class="instalar-app" hidden>
+                <button type="button" id="instalarBoton" class="btn btn-outline btn-sm">Instalar la app</button>
+                <p id="instalarPasos" hidden>En el iPhone o iPad: toca el botón Compartir del navegador y elige «Añadir a pantalla de inicio».</p>
+            </div>
             <p class="hero-nota">Acceso libre y sin registro. Tus apuntes y tu progreso se guardan en este dispositivo.</p>
             </div>
             <img src="logos/sello-blanco.svg" alt="" class="hero-logo" width="340" height="340">
@@ -160,6 +164,7 @@
         </div>
     </footer>
 
+    <script src="instalar.js"></script>
     <script src="supabase.js"></script>
     <script src="script.js?v=3.1.0"></script>
     <script>
