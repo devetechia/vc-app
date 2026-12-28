@@ -218,10 +218,19 @@
         }
 
         // Video Player logic
-        function renderVideoPlayer(vid, title) {
+        // tramos.json: {"videoId": [segundo en que empieza la predicacion, segundo en que acaba]}
+        // Con el, el video se salta la alabanza. Sin entrada, se ve entero.
+        async function renderVideoPlayer(vid, title) {
+            const tramos = await fetch('tramos.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+            const [inicio, fin] = tramos[vid] || [];
+            const tramo = (inicio ? `&start=${Number(inicio)}` : '') + (fin ? `&end=${Number(fin)}` : '');
+            if (inicio) {
+                const ext = document.getElementById('btnOpenYouTubeExternal');
+                if (ext) ext.href = `https://www.youtube.com/watch?v=${encodeURIComponent(vid)}&t=${Number(inicio)}s`;
+            }
             document.getElementById('videoContainer').innerHTML = `
                 <iframe 
-                    src="https://www.youtube.com/embed/${encodeURIComponent(vid)}?rel=0&playsinline=1" 
+                    src="https://www.youtube.com/embed/${encodeURIComponent(vid)}?rel=0&playsinline=1${tramo}" 
                     title="${escapeHtml(title)}" 
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
                     allowfullscreen>
