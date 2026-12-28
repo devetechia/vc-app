@@ -1,5 +1,5 @@
 // Service Worker - Academia Bíblica
-const CACHE_NAME = 'academia-biblica-v1';
+const CACHE_NAME = 'academia-biblica-v2';
 const PRECACHE_ASSETS = [
     '/',
     '/index.html',
@@ -10,7 +10,7 @@ const PRECACHE_ASSETS = [
     '/styles.css',
     '/script.js',
     '/manifest.json',
-    '/logos/logo vc.png'
+    '/logos/app-icono-192.png'
 ];
 
 self.addEventListener('install', (event) => {
